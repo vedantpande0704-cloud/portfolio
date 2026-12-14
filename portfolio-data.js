@@ -23,19 +23,19 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "product-qa",
-      tabLabel: "Physical Product QA",
+      tabLabel: "Product Ops & QA (House of Mesh)",
       emoji: "🧪",
       ticket: "QA-SUITE · HW-03",
-      severity: "BATCH QA",
-      env: "Hardware · Transit",
-      badge: "HOM CLICKERX · Hardware QA",
+      severity: "HARDWARE + EXCEL",
+      env: "Hardware · 6-Sheet Excel",
+      badge: "HOM CLICKERX · 51% Margin · 30 SKUs",
       character: "assets/characters/char-showing.png",
       issue:
-        "Budget fidget keychains fail early from loose switch tolerances, rattling housings, and weak keyring clasps.",
+        "Fidget keychains risk loose switches/clasps while hidden filament, electricity, shipping & Meesho fees erode 3D-print margins.",
       testApproach:
-        "Ran pre-dispatch batch checks: housing snap-fit, click-cycle consistency, drop tests, and keyring pull loads.",
+        "Ran switch snap-fit, clasp pull & drop QA, built a 6-sheet Excel ROI/costing engine (90-day payback), and audited 17 orders (19 items).",
       outcome:
-        "Shipped defect-free batches with protective packaging and launched cleanly on Meesho.",
+        "Shipped 30 SKUs cleanly, proved 70% keychain vs 24% planter margins (51% blended), and enforced expense-proof verification.",
       projectId: "hom-clickerx"
     },
     {
@@ -508,40 +508,56 @@ window.PORTFOLIO_DATA = {
       id: "hom-clickerx",
       ticketId: "HW-03",
       filterGroup: "product",
-      category: "Physical Product & QA",
+      category: "Product Ops · Excel & QA",
       categoryEmoji: "📦",
       barColor: "var(--yellow)",
       character: "assets/characters/char-showing.png",
-      characterAlt: "Vedant presenting HOM CLICKERX quality checks",
-      title: "HOM CLICKERX",
-      tagline: "Tactile mechanical-switch fidget keychains built, stress-tested, and launched on Meesho.",
-      role: "Founder · Product Maker & QA Tester",
-      timeline: "2024 – 2025",
-      statusLabel: "Physical Product · Meesho Launch",
-      testEnvs: ["Switch Actuation", "Clasp Pull Load", "Mailer Drop"],
-      tags: ["Product Making", "Hardware QA", "Operations", "Meesho"],
+      characterAlt: "Vedant presenting House of Mesh & HOM CLICKERX",
+      title: "HOM CLICKERX (House of Mesh)",
+      tagline: "3D-printed clicker keychains, planters & vases—30-SKU catalog, 6-sheet Excel costing/ROI system & 51% tracked margin.",
+      role: "Product Ops, Costing Systems & QA",
+      timeline: "2026 (Apr – Jun Pilot)",
+      statusLabel: "Tracked Pilot · 51% Overall Margin",
+      releaseStatus: { state: "17 Orders · 19 Items", version: "51% Margin", detail: "30 SKUs · 6-sheet Excel engine" },
+      testEnvs: ["Hardware Fit QA", "6-Sheet Excel Engine", "Meesho & WhatsApp Catalog"],
+      tags: ["70% Clicker Margin", "6-Sheet Excel ROI", "30 SKUs", "Hardware QA"],
       liveUrl: "",
-      liveLabel: "View Marketplace Listing",
-      previewImage: "",
+      liveLabel: "",
+      reportPdf: "house of mesh reportpdf.pdf",
+      reportLabel: "Read Tracker Margin Report (PDF)",
+      reportPpt: "HOUSE OF MESH.pptx",
+      reportPptLabel: "Download Margin Deck (PPTX)",
+      extraDocs: [
+        { label: "📘 8-Page Product Catalog (PDF)", url: "House Of Mesh.pdf" },
+        { label: "📈 6-Sheet Automation Workbook (XLSX)", url: "HouseOfMesh_Automation_v2.xlsx", download: true }
+      ],
+      previewImage: "images/proof/hom-cover.png",
+      metrics: [
+        { value: "17", label: "Orders Tracked (Apr–Jun)" },
+        { value: "19", label: "Items Sold · 4 Categories" },
+        { value: "51%", label: "Overall Gross Margin" },
+        { value: "70%", label: "Clicker Keychain Margin" },
+        { value: "30 SKUs", label: "Catalog (HOMCK001–030)" }
+      ],
       whatIsIt:
-        "HOM CLICKERX is an e-commerce brand creating pocket-sized mechanical fidget keychains engineered to replicate the crisp, satisfying click and tactile feedback of mechanical keyboard switches.",
+        "House of Mesh (HOM CLICKERX) spans two connected pieces I built for a 3D-printed D2C business: (1) a 30-SKU tactile clicker keychain & decor product catalog ordered via Meesho and 1-tap WhatsApp codes, and (2) a 6-sheet automated Excel costing, sales, expense-proof, and 90-day machine ROI system (Bambu Lab A1 Mini).",
       whyBuilt:
-        "Cheap fidget toys often feel mushy, rattle loosely, or snap at the keyring within days. Built from market research into study and desk accessories, the goal was to ship a durable, tactile product people trust.",
+        "3D-printed businesses easily lose money on hidden filament waste, electricity hours, packaging, shipping, and Meesho platform fees—while cheap fidget toys fail from switch wobble or weak clasps. The system combines per-gram unit economics with pre-dispatch batch QA.",
       howBuiltAndTested: {
         summary:
-          "Managed component sourcing, physical assembly, repetitive stress & durability QA testing, protective packaging, and Meesho marketplace listing.",
+          "Automated unit-cost cascades across 6 Excel sheets (HowToUse, Settings, ProductMaster, SalesTracker, ExpenseLog, Dashboard), tracked 17 live orders across 4 categories, and ran pre-dispatch switch/clasp QA.",
         steps: [
           {
-            title: "Tolerance & Assembly Check",
-            detail: "Matched switch housings, keycaps, and keyring hardware for a snug fit without wobble."
+            title: "6-Sheet Costing & 90-Day ROI Engine",
+            detail: "Built cascading Settings rates (filament/g, electricity/hr, labor, packaging, gift, Meesho commission, 5% machine recovery) feeding INDEX/MATCH order tracking and daily profit dashboards."
           },
           {
-            title: "Stress & Clasp QA Testing",
-            detail: "Executed click-cycle repetition, drop tests, and keyring pull tests before clearing batches."
+            title: "30-SKU Catalog & WhatsApp Ordering Flow",
+            detail: "Designed an 8-page catalog featuring 30 HOMCK codes (₹199–₹329) with tap-to-order WhatsApp triggers alongside Meesho SKU listings."
           },
           {
-            title: "Packaging & Meesho Listing",
-            detail: "Designed damage-resistant packaging and keyword-focused marketplace listing copy."
+            title: "Hardware QA & Category Margin Audit",
+            detail: "Tested switch snap-fit, keyring pull load, and mailer packaging; audited Apr–Jun orders (19 items) comparing 70% keychain margins against 43% vases and 24% planter pots."
           }
         ],
         testCases: [
@@ -555,37 +571,69 @@ window.PORTFOLIO_DATA = {
           {
             code: "TC-02",
             area: "Keyring Clasp Retention",
-            scenario: "Sustained pull load on chain link and housing attachment point",
+            scenario: "Sustained pull load on chain link and 3D-printed housing loop",
             expected: "No housing crack, loop opening, or detachment under everyday carry tension.",
             status: "PASS"
           },
           {
             code: "TC-03",
-            area: "Transit Packaging Safety",
-            scenario: "Drop/compression test in shipping mailer before marketplace dispatch",
-            expected: "Zero cosmetic scratches or jammed switches on unboxing.",
+            area: "Settings Cascade & INDEX/MATCH",
+            scenario: "Updating filament price/gram or Meesho fee % in Settings and logging an order code in SalesTracker",
+            expected: "ProductMaster mfg cost, margin %, and 5% machine recovery recalculate automatically across every order.",
+            status: "PASS"
+          },
+          {
+            code: "TC-04",
+            area: "Expense Proof & Audit Gate",
+            scenario: "Entering a filament/spare expense without setting Physical Receipt Filed or Manager Verified to Yes",
+            expected: "Dashboard KPI immediately flags an Unverified Expense warning until Drive proof and sign-off are logged.",
             status: "PASS"
           }
         ],
-        proofTitle: "Build & Quality Verification",
+        proofTitle: "Product Catalog, Margin Analytics & Quality Proof",
         proofItems: [
           {
-            label: "Prototype & Switch Fit Check",
-            caption: "Verified snug switch housing and keycap lock across assembled units.",
-            badge: "Fit QA · Pass",
-            image: "images/proof/clickerx-build.jpg"
+            label: "House of Mesh Catalog Cover",
+            caption: "Brand system covering HOM CLICKERX, Lamps & Keychains with 3-step WhatsApp ordering.",
+            badge: "Catalog · 8 Pages",
+            image: "images/proof/hom-cover.png"
           },
           {
-            label: "Durability & Clasp Pull Test",
-            caption: "Tested keyring hardware retention and repetitive click feel pre-dispatch.",
-            badge: "Stress Test · Pass",
-            image: "images/proof/clickerx-test.jpg"
+            label: "SKU HOMCK002 — Cute Dubu Clicker",
+            caption: "3D-printed mechanical switch keychain with pricing card & WhatsApp code trigger.",
+            badge: "70% Margin SKU",
+            image: "images/proof/hom-sku-dubu.png"
+          },
+          {
+            label: "SKU HOMCK003 — Heart Macaron Clicker",
+            caption: "One of 30 themed tactile clicker designs (HOMCK001–HOMCK030) in the retail catalog.",
+            badge: "HOMCK003",
+            image: "images/proof/hom-sku-macaron.png"
+          },
+          {
+            label: "HOM Catalog Header & WhatsApp CTA",
+            caption: "Tap-image ordering banner built to reduce D2C inquiry friction.",
+            badge: "Ordering UX",
+            image: "images/proof/hom-banner.png"
+          },
+          {
+            label: "Build & Packaging Value Pillars",
+            caption: "Highlights tactile click feel, durable 3D-printed build, careful packing, and WhatsApp support.",
+            badge: "Quality Standards",
+            image: "images/proof/hom-quality-strip.png"
           }
         ]
       },
+      pmDecision: {
+        title: "Margin Audit: Clicker Keychains (70%) vs Planter Pots (24%)",
+        idea: "Push highest-volume items equally across the 3D-printed storefront.",
+        problem: "Tracking 17 orders (19 items) showed Planter pots led unit volume (7 sold) at only 24% margin, whereas Clicker keychains (6 sold) held a 70% margin (51% blended across 4 categories).",
+        decision: "Positioned Clicker keychains as the core margin anchor and flagged planter pot pricing & filament/print cost for immediate repricing."
+      },
       howItHelps: [
-        "Delivers a sturdy, pocket-ready focus tool with reliable mechanical feedback.",
-        "Cuts early defect and return risk via documented pre-dispatch batch inspections."
+        "Quantified 51% blended margin across 17 orders (19 items: 6 keychains @ 70%, 5 vases @ 43%, 7 planter pots @ 24%, 1 custom @ 80%).",
+        "Automated full manufacturing-to-Meesho profit calculations and 90-day Bambu Lab A1 Mini payback tracking in 1 workbook.",
+        "Enforced receipt Drive links and manager sign-off gates inside ExpenseLog so unverified spend cannot hide."
       ]
     },
     {

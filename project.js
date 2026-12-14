@@ -56,6 +56,20 @@
       "</a>"
     : "";
 
+  var extraDocsHtml = (proj.extraDocs || [])
+    .map(function (doc) {
+      return (
+        '<a class="secondary-btn" href="' +
+        esc(doc.url) +
+        '"' +
+        (doc.download ? " download" : ' target="_blank" rel="noopener"') +
+        ">" +
+        esc(doc.label) +
+        "</a>"
+      );
+    })
+    .join("");
+
   var tagsHtml = (proj.tags || [])
     .map(function (t) {
       return '<span class="skill-tag hard">' + esc(t) + "</span>";
@@ -399,6 +413,7 @@
     liveBtnHtml +
     reportBtnHtml +
     pptBtnHtml +
+    extraDocsHtml +
     '          <a href="projects.html" class="secondary-btn">← All Projects</a>' +
     "        </div>" +
     "      </div>" +
