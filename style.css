@@ -2866,4 +2866,33 @@ footer .logo { font-family: 'Fredoka One', cursive; color: var(--yellow); font-s
   .garden-soil { margin: 0 -1rem; }
   .garden-bed { gap: 0.15rem; padding: 0; }
   .px-plant { min-width: 18px; }
+
+  main, section, .hero-right, .hero-card, .hero-visual, .page-banner-card > div,
+  .qa-switcher, .qa-panel, .qa-stages, .case-hero-card, .case-hero-copy,
+  .proj-card, .journey-card, .contact-left, .contact-right, .exp-card, .clipboard {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  nav { padding: 0 0.75rem; gap: 0.4rem; }
+  .nav-controls { gap: 0.4rem; }
+  .theme-pill { padding: 0.34rem 0.6rem; font-size: 0.76rem; min-height: 36px; }
+  .hamburger { min-width: 38px; min-height: 38px; font-size: 1.25rem; }
+
+  .figma-select { max-width: 100%; padding: 22px 10px 10px; }
+  .polaroid-wrapper { max-width: 240px; }
+  .hero-card { padding: 1.25rem 1rem; }
+  .role-target-bar {
+    font-size: 0.76rem;
+    padding: 0.3rem 0.55rem;
+    max-width: 100%;
+    white-space: normal;
+    line-height: 1.35;
+  }
+  .hero-name { font-size: clamp(1.85rem, 8.5vw, 2.5rem); }
+  .hero-actions { width: 100%; }
+  .hero-actions > a { max-width: 100%; justify-content: center; }
+  .doc-crumb { font-size: 0.72rem; gap: 0.35rem; }
+  .page-banner-card { padding: 1.2rem 1rem; }
+  .px-plant { min-width: 0; }
 }
