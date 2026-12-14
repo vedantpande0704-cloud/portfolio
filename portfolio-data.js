@@ -523,12 +523,12 @@ window.PORTFOLIO_DATA = {
       tags: ["70% Clicker Margin", "6-Sheet Excel ROI", "30 SKUs", "Hardware QA"],
       liveUrl: "",
       liveLabel: "",
-      reportPdf: "house of mesh reportpdf.pdf",
-      reportLabel: "Read Tracker Margin Report (PDF)",
+      reportPdf: "HOUSE OF MESH (2).pdf",
+      reportLabel: "Read 7-Slide Case Study (PDF)",
       reportPpt: "HOUSE OF MESH.pptx",
-      reportPptLabel: "Download Margin Deck (PPTX)",
+      reportPptLabel: "Download Deck (PPTX)",
       extraDocs: [
-        { label: "📘 8-Page Product Catalog (PDF)", url: "House Of Mesh.pdf" },
+        { label: "📘 Tap-to-Order Catalog (36 Links PDF)", url: "House Of Mesh.pdf" },
         { label: "📈 6-Sheet Automation Workbook (XLSX)", url: "HouseOfMesh_Automation_v2.xlsx", download: true }
       ],
       previewImage: "images/proof/hom-cover.png",
@@ -540,24 +540,24 @@ window.PORTFOLIO_DATA = {
         { value: "30 SKUs", label: "Catalog (HOMCK001–030)" }
       ],
       whatIsIt:
-        "House of Mesh (HOM CLICKERX) spans two connected pieces I built for a 3D-printed D2C business: (1) a 30-SKU tactile clicker keychain & decor product catalog ordered via Meesho and 1-tap WhatsApp codes, and (2) a 6-sheet automated Excel costing, sales, expense-proof, and 90-day machine ROI system (Bambu Lab A1 Mini).",
+        "House of Mesh (HOM CLICKERX) spans two connected pieces I built for a new 3D-printed clicker & decor brand with zero existing software: (1) an 8-page tap-to-order PDF catalog (30 products, 36 tap-to-order links opening pre-filled WhatsApp order codes like HOMCK001), and (2) a 6-sheet Excel tracker costing 35 products and automating sales, expenses, and machine payback.",
       whyBuilt:
-        "3D-printed businesses easily lose money on hidden filament waste, electricity hours, packaging, shipping, and Meesho platform fees—while cheap fidget toys fail from switch wobble or weak clasps. The system combines per-gram unit economics with pre-dispatch batch QA.",
+        "Orders previously relied on slow back-and-forth chat with wrong-product mistakes, while costs, sales, and profit weren't tracked in one place. My scope was to reduce customer ordering friction to 1 tap and make margins measurable from the start.",
       howBuiltAndTested: {
         summary:
-          "Automated unit-cost cascades across 6 Excel sheets (HowToUse, Settings, ProductMaster, SalesTracker, ExpenseLog, Dashboard), tracked 17 live orders across 4 categories, and ran pre-dispatch switch/clasp QA.",
+          "Connected 36 tap-to-order PDF links to a 6-sheet Excel tracker (Settings → ProductMaster → SalesTracker → Dashboard + ExpenseLog), tracked 17 orders (19 items, 51% overall margin), and audited my own formulas to uncover 5 real bugs.",
         steps: [
           {
-            title: "6-Sheet Costing & 90-Day ROI Engine",
-            detail: "Built cascading Settings rates (filament/g, electricity/hr, labor, packaging, gift, Meesho commission, 5% machine recovery) feeding INDEX/MATCH order tracking and daily profit dashboards."
+            title: "36-Link Tap-to-Order PDF Catalog",
+            detail: "Designed 30 priced product cards (HOMCK001–030); tapping any product opens WhatsApp pre-filled with 'Hi, I want to order Product Code: ...' to stop wrong-product typos."
           },
           {
-            title: "30-SKU Catalog & WhatsApp Ordering Flow",
-            detail: "Designed an 8-page catalog featuring 30 HOMCK codes (₹199–₹329) with tap-to-order WhatsApp triggers alongside Meesho SKU listings."
+            title: "6-Sheet Excel Costing & Audit Engine",
+            detail: "Protected grey formula cells from blue owner inputs across 35 costed products (material, print time, labour, packaging), auto-filling SalesTracker via code lookup."
           },
           {
-            title: "Hardware QA & Category Margin Audit",
-            detail: "Tested switch snap-fit, keyring pull load, and mailer packaging; audited Apr–Jun orders (19 items) comparing 70% keychain margins against 43% vases and 24% planter pots."
+            title: "Self-Audit & Margin Discovery (Apr–Jun 2026)",
+            detail: "Audited live tracker entries (17 orders, 19 items): caught 5 formula/code mismatches and proved Clicker keychains hit 70% margin vs Planter pots at 24%."
           }
         ],
         testCases: [
@@ -624,6 +624,40 @@ window.PORTFOLIO_DATA = {
           }
         ]
       },
+      bugLog: [
+        {
+          id: "HOM-01",
+          severity: "Critical",
+          env: "Catalog ↔ Tracker",
+          title: "Catalogue codes (HOMCK001–030) differed from tracker codes (HOMCK201–234)",
+          fix: "WhatsApp order codes wouldn't match SalesTracker lookups; planned single unified code list everywhere.",
+          status: "FOUND · V2 FIX"
+        },
+        {
+          id: "HOM-02",
+          severity: "High",
+          env: "Dashboard KPIs",
+          title: "'Orders processed' showed 200 blank/formula rows instead of 19 real items",
+          fix: "Inflated denominator crushed average profit per order; updating formula to count filled rows only.",
+          status: "FOUND · V2 FIX"
+        },
+        {
+          id: "HOM-03",
+          severity: "High",
+          env: "P&L / Machine ROI",
+          title: "Expenses shown separately without deducting from profit + 5% recovery couldn't hit 90-day target",
+          fix: "Show net profit after expenses and switch to a higher recovery share or total-profit payback model.",
+          status: "FOUND · V2 FIX"
+        },
+        {
+          id: "HOM-04",
+          severity: "Medium",
+          env: "ProductMaster",
+          title: "Empty placeholder product rows displayed a false ₹18 loss",
+          fix: "Cluttered active costing list; hide/blank rows with no product data entered.",
+          status: "FOUND · V2 FIX"
+        }
+      ],
       pmDecision: {
         title: "Margin Audit: Clicker Keychains (70%) vs Planter Pots (24%)",
         idea: "Push highest-volume items equally across the 3D-printed storefront.",
@@ -631,10 +665,19 @@ window.PORTFOLIO_DATA = {
         decision: "Positioned Clicker keychains as the core margin anchor and flagged planter pot pricing & filament/print cost for immediate repricing."
       },
       howItHelps: [
+        "Replaced vague chat ordering with 36 tap-to-order WhatsApp links across 30 SKUs, eliminating wrong-product mistakes.",
         "Quantified 51% blended margin across 17 orders (19 items: 6 keychains @ 70%, 5 vases @ 43%, 7 planter pots @ 24%, 1 custom @ 80%).",
-        "Automated full manufacturing-to-Meesho profit calculations and 90-day Bambu Lab A1 Mini payback tracking in 1 workbook.",
-        "Enforced receipt Drive links and manager sign-off gates inside ExpenseLog so unverified spend cannot hide."
-      ]
+        "Exposed 5 real calculation & SKU-sync bugs through self-testing before scaling order volume."
+      ],
+      roadmap: {
+        shipped: [
+          { ver: "V1", text: "Tap-to-order 30-SKU WhatsApp catalog (36 links) + 35-product Excel costing system" },
+          { ver: "Audit", text: "Analyzed 17 live orders (51% margin) & caught 5 catalog/formula gaps via self-audit" }
+        ],
+        next: [
+          { ver: "V2", text: "Unify HOMCK codes across PDF & Excel, add stock count, order status & channel attribution tags" }
+        ]
+      }
     },
     {
       id: "kohost",
