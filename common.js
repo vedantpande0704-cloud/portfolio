@@ -542,29 +542,70 @@
     }
   });
 
-  /* ====== CONTACT FORM ====== */
+  /* ====== CONTACT FORM (FormSubmit AJAX + smart fallback) ====== */
   var form = document.getElementById("contactForm");
   if (form) {
     form.addEventListener("submit", async function (e) {
       e.preventDefault();
       var btn = document.getElementById("sendBtn");
       var old = btn.textContent;
+      var fd = new FormData(form);
+      if (fd.get("_honey")) return;
+
       btn.disabled = true;
       btn.textContent = "Sending... ⏳";
+
+      var ajaxUrl = form.action.indexOf("/ajax/") !== -1
+        ? form.action
+        : form.action.replace("formsubmit.co/", "formsubmit.co/ajax/");
+
+      var payload = {
+        name: String(fd.get("name") || "").trim(),
+        email: String(fd.get("email") || "").trim(),
+        message: String(fd.get("message") || "").trim(),
+        _subject: String(fd.get("_subject") || "New Portfolio Message"),
+        _captcha: String(fd.get("_captcha") || "false"),
+        _template: String(fd.get("_template") || "table")
+      };
+
       try {
-        var res = await fetch(form.action, {
+        var res = await fetch(ajaxUrl, {
           method: "POST",
-          body: new FormData(form),
-          headers: { Accept: "application/json" }
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify(payload)
         });
-        if (res.ok) {
+        var data = {};
+        try {
+          data = await res.json();
+        } catch (parseErr) {}
+
+        if (res.ok && (data.success === true || data.success === "true")) {
           form.style.display = "none";
           document.getElementById("successCard").style.display = "block";
+        } else if (data && data.message && /activat|confirm/i.test(data.message)) {
+          alert(
+            "One-time setup needed: FormSubmit sent an 'Activate Form' email to vedantpande0704@gmail.com. Open that email, click Activate Form once, then submit again!"
+          );
+          btn.disabled = false;
+          btn.textContent = old;
         } else {
-          throw new Error("failed");
+          throw new Error((data && data.message) || "Form submit failed");
         }
       } catch (err) {
-        alert("Hmm, something went wrong. Please email me directly: vedantpande0704@gmail.com");
+        var subject = encodeURIComponent("Portfolio Inquiry from " + payload.name);
+        var body = encodeURIComponent(
+          "Name: " + payload.name + "\nEmail: " + payload.email + "\n\n" + payload.message
+        );
+        if (
+          confirm(
+            "Could not reach the form service right now. Open your email app to send directly to vedantpande0704@gmail.com?"
+          )
+        ) {
+          window.location.href = "mailto:vedantpande0704@gmail.com?subject=" + subject + "&body=" + body;
+        }
         btn.disabled = false;
         btn.textContent = old;
       }
