@@ -18,6 +18,7 @@
   --blue: #2D5BE3;
   --purple: #7C3AED;
   --teal: #0D9488;
+  --orange: #F28A2E;
   --navy: #29445B;
   --display: "Bricolage Grotesque", system-ui, sans-serif;
   --serif: "Fraunces", Georgia, serif;
@@ -502,6 +503,7 @@ button { font: inherit; color: inherit; }
   border: 1px solid var(--ink);
   border-radius: 4px;
   background: var(--cream);
+  white-space: nowrap;
 }
 .uc-area { font: 700 14px var(--display); }
 .uc-pass {
@@ -652,6 +654,51 @@ button { font: inherit; color: inherit; }
   font: 600 12px var(--mono);
   color: var(--ink2);
 }
+
+/* ---------- Journey / Wins Cards (journey.html) ---------- */
+.uc-jgrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+@media (max-width: 860px) { .uc-jgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .uc-jgrid { grid-template-columns: 1fr; } }
+
+.uc-jcard {
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--hard-sm);
+  display: flex;
+  flex-direction: column;
+}
+.uc-jthumb {
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: var(--cream);
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1.5px solid var(--ink);
+  cursor: pointer;
+}
+.uc-jthumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .2s;
+}
+.uc-jthumb:hover img { transform: scale(1.03); }
+.uc-jbody {
+  padding: 16px 18px 18px;
+  display: grid;
+  gap: 7px;
+  flex: 1;
+}
+.uc-jbody h2 { margin: 0; font: 800 19px/1.15 var(--display); }
+.uc-jbody p { margin: 0; font-size: 13.5px; color: var(--ink2); }
+.uc-jlinks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
 
 /* ---------- Lightbox ---------- */
 .uc-lb[hidden] { display: none; }
