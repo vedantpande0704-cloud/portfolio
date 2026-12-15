@@ -197,7 +197,7 @@
     if (asleep && !RM) { ctx.fillStyle = "#6F6A62"; ctx.font = "600 " + (W * 0.11) + "px sans-serif"; var z = (this.t * 0.6) % 1; ctx.globalAlpha = 1 - z; ctx.fillText("z", W * 0.7 + z * W * 0.08, W * 0.3 - z * W * 0.15); ctx.globalAlpha = 1; }
   };
 
-  var cfg = Object.assign({ shape: "round", mat: "glass", color: "#3F86D1", state: "idle", on: true }, store.get("semi", {}));
+  var cfg = Object.assign({ shape: "flower", mat: "fabric", color: "#F28A2E", state: "idle", on: true }, store.get("semi", {}));
   var comp, icon, prev, sayTm;
   function say(txt, ms) {
     if (!cfg.on) return;

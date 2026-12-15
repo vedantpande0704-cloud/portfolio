@@ -1410,7 +1410,7 @@ class Buddy {
 const COLOURS = [['Haldi','#F2B533'],['Kesar','#F28A2E'],['Gulmohar','#E4573D'],['Mehendi','#7E8F3C'],['Jaipur blue','#3F86D1'],['Jamun','#6B3F7C'],['Chai','#A8743E']];
 $('#sCol').innerHTML = COLOURS.map(([n,c]) => `<button type="button" data-v="${c}"><i style="background:${c}"></i>${n}</button>`).join('');
 const SHAPES = ['round','clover','flower','square'], MATS = ['fabric','glass','glow','plastic'];
-const cfg = Object.assign({shape:'round', mat:'glass', color:'#3F86D1', state:'idle', on:true}, store.get('semi', {}));
+const cfg = Object.assign({shape:'flower', mat:'fabric', color:'#F28A2E', state:'idle', on:true}, store.get('semi', {}));
 const companion = $('#semi'), bubble = $('#semi-say');
 let comp, icon, prev;
 function build(){
