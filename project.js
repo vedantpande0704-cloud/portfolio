@@ -1,605 +1,292 @@
 /* ==========================================================================
-   PROJECT CASE STUDY PAGE RENDERER (project.html?id=<slug>)
-   Includes Statuspage pill, TestRail summary bar, Linear/Jira Bug Log,
-   3-version Evolution table, PRD Trade-Off, and Productboard Roadmap.
+   UNBOXED CASE FILE RENDERER (project.html?id=<slug>)
+   Clean, concise, scannable layout matching the Home page design system.
    ========================================================================== */
 (function () {
+  var esc = function (str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  };
+
+  /* Mobile menu drawer */
+  var menuBtn = document.getElementById("menuBtn");
+  var menuSheet = document.getElementById("menuSheet");
+  if (menuBtn && menuSheet) {
+    menuBtn.addEventListener("click", function () {
+      var open = !menuSheet.hidden;
+      menuSheet.hidden = open;
+      menuBtn.setAttribute("aria-expanded", String(!open));
+    });
+  }
+
+  /* Lightbox modal */
+  var lb = document.getElementById("lightbox");
+  var lbClose = document.getElementById("lbClose");
+  function closeLb() { if (lb) lb.hidden = true; }
+  function openLb(item, proj) {
+    if (!lb) return;
+    document.getElementById("lbMeta").textContent = proj.title + " · " + (item.badge || "Exhibit");
+    document.getElementById("lbTitle").textContent = item.label || "";
+    document.getElementById("lbCaption").textContent = item.caption || "";
+    document.getElementById("lbMedia").innerHTML =
+      '<img src="' + esc(item.image) + '" alt="' + esc(item.label) + '" />';
+    lb.hidden = false;
+  }
+  if (lbClose) lbClose.addEventListener("click", closeLb);
+  if (lb) lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLb(); });
+
   var data = (window.PORTFOLIO_DATA && window.PORTFOLIO_DATA.projects) || [];
   var root = document.getElementById("projectRoot");
   if (!root || !data.length) return;
 
-  var esc = window.VP_ESC;
   var params = new URLSearchParams(window.location.search);
   var requestedId = params.get("id");
-  var currentIndex = data.findIndex(function (p) {
-    return p.id === requestedId;
-  });
+  var currentIndex = data.findIndex(function (p) { return p.id === requestedId; });
   if (currentIndex === -1) currentIndex = 0;
 
   var proj = data[currentIndex];
   var prevProj = data[(currentIndex - 1 + data.length) % data.length];
   var nextProj = data[(currentIndex + 1) % data.length];
 
-  document.title = proj.title + " — Case Study · Vedant Pande";
+  document.title = proj.title + " — Case File · Vedant Pande";
 
-  var releasePillHtml = proj.releaseStatus
-    ? '<span class="status-pill"><span class="pulse-dot" aria-hidden="true"></span><span>' +
-      esc(proj.releaseStatus.state) +
-      " · " +
-      esc(proj.releaseStatus.version) +
-      "</span></span>"
+  var liveBadge = proj.releaseStatus
+    ? '<span class="uc-badge"><span class="uc-live-dot"></span>' +
+      esc(proj.releaseStatus.state) + " · " + esc(proj.releaseStatus.version) + "</span>"
     : "";
 
-  var liveBtnHtml = proj.liveUrl
-    ? '<a class="resume-btn" href="' +
-      esc(proj.liveUrl) +
-      '" target="_blank" rel="noopener">🔗 ' +
-      esc(proj.liveLabel || "Open Live Project") +
-      " ↗</a>"
-    : '<span class="case-status-chip">✅ ' + esc(proj.statusLabel || "Documented Case Study") + "</span>";
-
-  var reportBtnHtml = proj.reportPdf
-    ? '<a class="' +
-      (proj.liveUrl ? "secondary-btn" : "resume-btn") +
-      '" href="' +
-      esc(proj.reportPdf) +
-      '" target="_blank" rel="noopener">📄 ' +
-      esc(proj.reportLabel || "View Full Report (PDF)") +
-      "</a>"
-    : "";
-
-  var pptBtnHtml = proj.reportPpt
-    ? '<a class="secondary-btn" href="' +
-      esc(proj.reportPpt) +
-      '" download>📊 ' +
-      esc(proj.reportPptLabel || "Download Deck (PPTX)") +
-      "</a>"
-    : "";
-
-  var extraDocsHtml = (proj.extraDocs || [])
-    .map(function (doc) {
-      return (
-        '<a class="secondary-btn" href="' +
-        esc(doc.url) +
-        '"' +
-        (doc.download ? " download" : ' target="_blank" rel="noopener"') +
-        ">" +
-        esc(doc.label) +
-        "</a>"
-      );
-    })
-    .join("");
-
-  var tagsHtml = (proj.tags || [])
-    .map(function (t) {
-      return '<span class="skill-tag hard">' + esc(t) + "</span>";
-    })
-    .join("");
+  var actionBtns = [
+    proj.liveUrl
+      ? '<a class="btn pri" href="' + esc(proj.liveUrl) + '" target="_blank" rel="noopener">' + esc(proj.liveLabel || "Open Live") + " ↗</a>"
+      : "",
+    proj.reportPdf
+      ? '<a class="btn ' + (proj.liveUrl ? "" : "pri") + '" href="' + esc(proj.reportPdf) + '" target="_blank" rel="noopener">' + esc(proj.reportLabel || "Read Report (PDF)") + " ↗</a>"
+      : "",
+    proj.reportPpt
+      ? '<a class="btn sm" href="' + esc(proj.reportPpt) + '" download>' + esc(proj.reportPptLabel || "Slides (PPTX)") + " ↓</a>"
+      : ""
+  ];
+  (proj.extraDocs || []).forEach(function (doc) {
+    actionBtns.push(
+      '<a class="btn sm" href="' + esc(doc.url) + '"' +
+      (doc.download ? " download" : ' target="_blank" rel="noopener"') + ">" +
+      esc(doc.label) + "</a>"
+    );
+  });
 
   var metricsHtml = "";
   if (proj.metrics && proj.metrics.length) {
     metricsHtml =
-      '<section class="case-metrics-wrap">' +
-      '  <div class="case-metrics-grid">' +
-      proj.metrics
-        .map(function (m) {
-          return (
-            '<div class="case-metric hard-shadow">' +
-            '  <div class="case-metric-val">' +
-            esc(m.value) +
-            "</div>" +
-            '  <div class="case-metric-lbl">' +
-            esc(m.label) +
-            "</div>" +
-            "</div>"
-          );
-        })
-        .join("") +
-      "  </div>" +
-      "</section>";
+      '<div class="uc-metrics">' +
+      proj.metrics.slice(0, 4).map(function (m) {
+        return '<div class="uc-metric"><b>' + esc(m.value) + '</b><small>' + esc(m.label) + "</small></div>";
+      }).join("") +
+      "</div>";
   }
 
-  var heroMediaHtml = proj.heroVideo
-    ? '<div class="case-hero-video">' +
-      '  <video id="caseHeroVideo" src="' +
-      esc(proj.heroVideo) +
-      '" poster="' +
-      esc(proj.previewImage || "") +
-      '" preload="metadata" playsinline controls></video>' +
-      '  <button type="button" class="video-play-overlay" id="caseVideoPlay" aria-label="Play demo video">' +
-      '    <span class="vpo-btn">▶ Play Demo</span>' +
-      "  </button>" +
-      "</div>"
-    : proj.previewImage
-    ? '<div class="case-hero-mockup"><img src="' +
-      esc(proj.previewImage) +
-      '" alt="' +
-      esc(proj.title) +
-      ' product mockup" /></div>'
-    : '<div class="case-hero-mascot"><img src="' +
-      esc(proj.character) +
-      '" alt="' +
-      esc(proj.characterAlt || proj.title) +
-      '" /></div>';
+  var heroMediaHtml = "";
+  if (proj.heroVideo) {
+    heroMediaHtml =
+      '<div class="uc-media">' +
+      '  <video id="caseHeroVideo" src="' + esc(proj.heroVideo) + '" poster="' + esc(proj.previewImage || "") + '" preload="metadata" playsinline controls></video>' +
+      '  <button type="button" class="uc-video-play" id="caseVideoPlay" aria-label="Play demo video"><span>▶ Play Demo</span></button>' +
+      "</div>";
+  } else if (proj.previewImage) {
+    heroMediaHtml =
+      '<div class="uc-media"><img src="' + esc(proj.previewImage) + '" alt="' + esc(proj.title) + ' preview" /></div>';
+  }
 
-  var stepsHtml = ((proj.howBuiltAndTested && proj.howBuiltAndTested.steps) || [])
-    .map(function (st, idx) {
+  var pmHtml = proj.pmDecision
+    ? '<div class="uc-note">' +
+      '  <div class="uc-k">PM Decision · Trade-off</div>' +
+      '  <strong style="font-size:17px">' + esc(proj.pmDecision.title) + "</strong>" +
+      '  <div class="uc-note-grid">' +
+      '    <div class="uc-note-cell"><b>Idea</b><p>' + esc(proj.pmDecision.idea) + "</p></div>" +
+      '    <div class="uc-note-cell"><b>Friction</b><p>' + esc(proj.pmDecision.problem) + "</p></div>" +
+      '    <div class="uc-note-cell"><b>Call Made</b><p>' + esc(proj.pmDecision.decision) + "</p></div>" +
+      "  </div>" +
+      "</div>"
+    : "";
+
+  var steps = (proj.howBuiltAndTested && proj.howBuiltAndTested.steps) || [];
+  var stepsHtml = steps.length
+    ? '<section class="uc-section"><div class="uc-slip">' +
+      '  <div class="uc-slip-head"><h2>How it was built &amp; tested</h2><span class="uc-badge">ORDER #' + esc(proj.ticketId || "CASE") + "</span></div>" +
+      steps.map(function (st, idx) {
+        return '<div class="uc-step-row"><span class="uc-num">0' + (idx + 1) + '</span><div><strong>' + esc(st.title) + '</strong><p>' + esc(st.detail) + "</p></div></div>";
+      }).join("") +
+      "</div></section>"
+    : "";
+
+  var evoHtml = "";
+  if (proj.evolution && proj.evolution.length) {
+    evoHtml =
+      '<section class="uc-section"><div class="uc-slip">' +
+      '  <div class="uc-slip-head"><h2>V1 → V3 Evolution</h2><span class="uc-badge">3 ITERATIONS</span></div>' +
+      '  <div class="uc-table-wrap"><table class="uc-table">' +
+      "    <thead><tr><th>Area</th><th>V1</th><th>V2</th><th>V3 (Live)</th></tr></thead><tbody>" +
+      proj.evolution.map(function (r) {
+        return "<tr><td><strong>" + esc(r.aspect) + "</strong></td><td>" + esc(r.v1) + "</td><td>" + esc(r.v2) + '</td><td class="v3">' + esc(r.v3) + "</td></tr>";
+      }).join("") +
+      "    </tbody></table></div></div></section>";
+  }
+
+  /* Combine Test Cases & Bugs cleanly — show top 4 by default with "Show more" toggle */
+  var testCases = (proj.howBuiltAndTested && proj.howBuiltAndTested.testCases) || [];
+  var bugRows = proj.bugLog || [];
+  var qaHtml = "";
+  if (testCases.length || bugRows.length) {
+    var envChips = (proj.testEnvs || []).slice(0, 4).map(function (e) {
+      return '<span class="uc-chip">' + esc(e) + "</span>";
+    }).join("");
+
+    var allQaItems = bugRows.length
+      ? bugRows.map(function (b) {
+          var isFixed = /fix|pass/i.test(b.status || "");
+          return {
+            code: b.id,
+            title: b.title,
+            badge: b.status || b.severity,
+            openClass: isFixed ? "" : " open",
+            a: "Environment: " + b.env + " (" + b.severity + ")",
+            b: "Fix / Status: " + b.fix
+          };
+        })
+      : testCases.map(function (tc) {
+          return {
+            code: tc.code,
+            title: tc.area,
+            badge: tc.status || "PASS",
+            openClass: "",
+            a: "Tested: " + tc.scenario,
+            b: "Result: " + tc.expected
+          };
+        });
+
+    var previewLimit = 4;
+    var hasExtra = allQaItems.length > previewLimit;
+    var rowsMarkup = allQaItems.map(function (item, idx) {
+      var hiddenAttr = idx >= previewLimit ? ' data-extra-qa hidden' : "";
+      var openCls = idx === 0 ? " open" : "";
       return (
-        '<div class="case-step hard-shadow">' +
-        '<div class="case-step-num">0' +
-        (idx + 1) +
-        "</div>" +
-        "<h3>" +
-        esc(st.title) +
-        "</h3>" +
-        "<p>" +
-        esc(st.detail) +
-        "</p>" +
+        '<div class="uc-tc-item' + openCls + '"' + hiddenAttr + ">" +
+        '  <button type="button" class="uc-tc-btn" aria-expanded="' + (idx === 0 ? "true" : "false") + '">' +
+        '    <span class="uc-tc-left"><span class="uc-code">' + esc(item.code) + '</span><span class="uc-area">' + esc(item.title) + "</span></span>" +
+        '    <span class="uc-pass' + item.openClass + '">' + esc(item.badge) + "</span>" +
+        "  </button>" +
+        '  <div class="uc-tc-body"><div>' + esc(item.a) + '</div><div><strong>' + esc(item.b) + "</strong></div></div>" +
         "</div>"
       );
-    })
-    .join("");
+    }).join("");
 
-  var evolutionHtml = "";
-  if (proj.evolution && proj.evolution.length) {
-    evolutionHtml =
-      '<div class="evo-wrap">' +
-      '  <h3 class="proof-heading">🔄 Three Versions, Side by Side</h3>' +
-      '  <div class="evo-table-wrap hard-shadow">' +
-      '    <table class="evo-table">' +
-      "      <thead><tr><th>Area</th><th>V1 · ClipBoard</th><th>V2 · ShareHat</th><th>V3 · sharehat.in</th></tr></thead>" +
-      "      <tbody>" +
-      proj.evolution
-        .map(function (row) {
-          return (
-            "<tr>" +
-            "<td><strong>" +
-            esc(row.aspect) +
-            "</strong></td>" +
-            "<td>" +
-            esc(row.v1) +
-            "</td>" +
-            "<td>" +
-            esc(row.v2) +
-            "</td>" +
-            '<td class="evo-v3">' +
-            esc(row.v3) +
-            "</td>" +
-            "</tr>"
-          );
-        })
-        .join("") +
-      "      </tbody>" +
-      "    </table>" +
-      "  </div>" +
-      "</div>";
+    qaHtml =
+      '<section class="uc-section"><div class="uc-slip">' +
+      '  <div class="uc-qa-head"><strong>QA Verification &amp; Bugs (' + allQaItems.length + ')</strong>' +
+      (envChips ? '<div class="uc-envs">' + envChips + "</div>" : "") + "</div>" +
+      '  <div id="qaList">' + rowsMarkup + "</div>" +
+      (hasExtra ? '<div class="uc-more-wrap"><button type="button" class="btn sm" id="qaMoreBtn">Show all ' + allQaItems.length + " checks ↓</button></div>" : "") +
+      "</div></section>";
   }
 
-  var testCases = (proj.howBuiltAndTested && proj.howBuiltAndTested.testCases) || [];
-  var tcSectionHtml = "";
-  if (testCases.length) {
-    var envChips = (proj.testEnvs || [])
-      .map(function (e) {
-        return '<span class="env-chip">' + esc(e) + "</span>";
-      })
-      .join("");
-
-    var testRunHtml =
-      '<div class="testrail-bar hard-shadow">' +
-      '  <div class="tr-top">' +
-      '    <div class="tr-title"><span class="ticket-id">TEST RUN</span><strong>' +
-      testCases.length +
-      " / " +
-      testCases.length +
-      " Scenarios Passed (100%)</strong></div>" +
-      (envChips ? '<div class="tr-envs">' + envChips + "</div>" : "") +
-      "  </div>" +
-      '  <div class="tr-track" aria-hidden="true"><div class="tr-fill"></div></div>' +
-      "</div>";
-
-    var tcRowsHtml = testCases
-      .map(function (tc, idx) {
-        var open = idx === 0;
+  /* Visual Proof Exhibits (max 6 crisp cards, lightbox zoom) */
+  var proofItems = ((proj.howBuiltAndTested && proj.howBuiltAndTested.proofItems) || []).slice(0, 6);
+  var proofsHtml = "";
+  if (proofItems.length) {
+    proofsHtml =
+      '<section class="uc-section">' +
+      '  <div class="uc-k" style="margin-bottom:10px">Exhibits &amp; Screenshots (Click to zoom)</div>' +
+      '  <div class="uc-proofs">' +
+      proofItems.map(function (it, idx) {
         return (
-          '<div class="tc-item' +
-          (open ? " open" : "") +
-          '">' +
-          '  <button type="button" class="tc-trigger" aria-expanded="' +
-          (open ? "true" : "false") +
-          '">' +
-          '    <span class="tc-left">' +
-          '      <span class="tc-code">' +
-          esc(tc.code) +
-          "</span>" +
-          '      <span class="tc-area">' +
-          esc(tc.area) +
-          "</span>" +
-          "    </span>" +
-          '    <span class="tc-right">' +
-          '      <span class="tc-status">' +
-          esc(tc.status || "PASS") +
-          "</span>" +
-          '      <span class="tc-chevron" aria-hidden="true">▾</span>' +
-          "    </span>" +
-          "  </button>" +
-          '  <div class="tc-body"><div class="tc-body-inner">' +
-          '    <div><strong>Scenario Tested:</strong> ' +
-          esc(tc.scenario) +
-          "</div>" +
-          '    <div><strong>Found &amp; Fixed:</strong> ' +
-          esc(tc.expected) +
-          "</div>" +
-          "  </div></div>" +
-          "</div>"
+          '<button type="button" class="uc-proof" data-proof-idx="' + idx + '">' +
+          '  <div class="uc-proof-img"><img src="' + esc(it.image) + '" alt="' + esc(it.label) + '" data-proof-img /></div>' +
+          "  <strong>" + esc(it.label) + "</strong>" +
+          "  <small>" + esc(it.caption) + "</small>" +
+          "</button>"
         );
-      })
-      .join("");
-
-    tcSectionHtml =
-      '<div class="tc-wrap">' +
-      '  <h3 class="proof-heading">🧾 QA Test Suite (Click Any Case to Inspect)</h3>' +
-      testRunHtml +
-      '  <div class="tc-list hard-shadow">' +
-      tcRowsHtml +
-      "  </div>" +
-      "</div>";
+      }).join("") +
+      "  </div></section>";
   }
 
-  // Linear / Jira Bug & Issue Log
-  var bugLogHtml = "";
-  if (proj.bugLog && proj.bugLog.length) {
-    bugLogHtml =
-      '<div class="buglog-wrap">' +
-      '  <div class="buglog-head">' +
-      '    <h3 class="proof-heading" style="margin-bottom:0">🐛 Bug Triage &amp; Fix Log</h3>' +
-      '    <div class="bug-filters" role="tablist" aria-label="Filter bugs by severity">' +
-      '      <button type="button" class="filter-btn active" data-sev="all">All (' +
-      proj.bugLog.length +
-      ")</button>" +
-      '      <button type="button" class="filter-btn" data-sev="Critical">Critical</button>' +
-      '      <button type="button" class="filter-btn" data-sev="High">High</button>' +
-      '      <button type="button" class="filter-btn" data-sev="Medium">Medium</button>' +
-      "    </div>" +
-      "  </div>" +
-      '  <div class="bug-list" id="bugList"></div>' +
-      "</div>";
-  }
-
-  var proofItems = (proj.howBuiltAndTested && proj.howBuiltAndTested.proofItems) || [];
-  var proofHtml = proofItems
-    .map(function (item, idx) {
-      return (
-        '<button type="button" class="proof-card hard-shadow" data-proof-idx="' +
-        idx +
-        '">' +
-        '<div class="proof-media">' +
-        '<img src="' +
-        esc(item.image) +
-        '" alt="' +
-        esc(item.label) +
-        '" loading="lazy" data-proof-img />' +
-        '<div class="illustrated-fallback" hidden>' +
-        '  <span class="if-badge">' +
-        esc(item.badge || "Verified") +
-        "</span>" +
-        '  <img src="' +
-        esc(proj.character) +
-        '" alt="" class="if-char" />' +
-        "</div>" +
-        "</div>" +
-        '<div class="proof-body">' +
-        "<strong>" +
-        esc(item.label) +
-        "</strong>" +
-        "<small>" +
-        esc(item.caption) +
-        "</small>" +
-        "</div>" +
-        "</button>"
-      );
-    })
-    .join("");
-
-  var helpsHtml = (proj.howItHelps || [])
-    .map(function (h) {
-      return "<li>" + esc(h) + "</li>";
-    })
-    .join("");
-
-  var pmDecisionHtml = "";
-  if (proj.pmDecision) {
-    pmDecisionHtml =
-      '<div class="prd-callout hard-shadow">' +
-      '  <div class="prd-head"><span class="ticket-id">PRD TRADE-OFF</span><h3>' +
-      esc(proj.pmDecision.title) +
-      "</h3></div>" +
-      '  <div class="prd-grid">' +
-      '    <div class="prd-cell"><span class="prd-lbl">💡 Idea Explored</span><p>' +
-      esc(proj.pmDecision.idea) +
-      "</p></div>" +
-      '    <div class="prd-cell"><span class="prd-lbl">⚠️ Friction Found</span><p>' +
-      esc(proj.pmDecision.problem) +
-      "</p></div>" +
-      '    <div class="prd-cell prd-win"><span class="prd-lbl">✅ Final Decision</span><p>' +
-      esc(proj.pmDecision.decision) +
-      "</p></div>" +
-      "  </div>" +
-      "</div>";
-  }
-
-  var roadmapHtml = "";
-  if (proj.roadmap) {
-    roadmapHtml =
-      '<div class="roadmap-callout hard-shadow">' +
-      '  <div class="prd-head"><span class="ticket-id">RELEASE ROADMAP</span><h3>Shipped Versions &amp; What’s Next</h3></div>' +
-      '  <div class="roadmap-grid">' +
-      '    <div class="roadmap-col">' +
-      '      <h4>✅ Shipped Releases</h4>' +
-      proj.roadmap.shipped
-        .map(function (r) {
-          return (
-            '<div class="rm-item"><span class="rm-ver shipped">' +
-            esc(r.ver) +
-            "</span><span>" +
-            esc(r.text) +
-            "</span></div>"
-          );
-        })
-        .join("") +
-      "    </div>" +
-      '    <div class="roadmap-col">' +
-      '      <h4>🗺 Planned Next</h4>' +
-      proj.roadmap.next
-        .map(function (r) {
-          return (
-            '<div class="rm-item"><span class="rm-ver next">' +
-            esc(r.ver) +
-            "</span><span>" +
-            esc(r.text) +
-            "</span></div>"
-          );
-        })
-        .join("") +
-      "    </div>" +
-      "  </div>" +
-      "</div>";
-  }
+  var helpsHtml = (proj.howItHelps || []).length
+    ? '<section class="uc-section"><div class="uc-card"><div class="uc-k">Impact</div><ul class="uc-list">' +
+      proj.howItHelps.slice(0, 3).map(function (h) { return "<li>" + esc(h) + "</li>"; }).join("") +
+      "</ul></div></section>"
+    : "";
 
   root.innerHTML =
-    '<div class="doc-crumb" style="margin-top:0.5rem">' +
-    '  <span>📁 Workspace</span><span>/</span><a href="projects.html">Projects</a><span>/</span><span>' +
-    esc(proj.title) +
-    "</span>" +
-    (proj.ticketId ? '<span class="crumb-badge">' + esc(proj.ticketId) + "</span>" : "") +
-    "</div>" +
-    '<section class="case-hero">' +
-    '  <div class="case-hero-card hard-shadow">' +
-    '    <div class="case-bar" style="background:' +
-    esc(proj.barColor) +
-    '"></div>' +
-    '    <div class="case-hero-inner' +
-    (proj.heroVideo ? " has-video" : "") +
-    '">' +
-    '      <div class="case-hero-copy">' +
-    '        <div class="proj-cat-row" style="margin-bottom:0.4rem">' +
-    '          <div class="proj-cat">' +
-    esc(proj.categoryEmoji) +
-    " " +
-    esc(proj.category) +
-    "</div>" +
-    '          <div class="proj-meta-right">' +
-    releasePillHtml +
-    (proj.ticketId ? '<span class="ticket-id">' + esc(proj.ticketId) + "</span>" : "") +
-    "          </div>" +
-    "        </div>" +
-    '        <h1 class="case-title">' +
-    esc(proj.title) +
-    "</h1>" +
-    '        <p class="case-tagline">' +
-    esc(proj.tagline) +
-    "</p>" +
-    '        <div class="case-meta-row">' +
-    '          <div class="meta-chip"><strong>Role:</strong> ' +
-    esc(proj.role) +
-    "</div>" +
-    '          <div class="meta-chip"><strong>Timeline:</strong> ' +
-    esc(proj.timeline) +
-    "</div>" +
-    "        </div>" +
-    '        <div class="skill-tags" style="margin-top:1rem">' +
-    tagsHtml +
-    "</div>" +
-    '        <div class="hero-actions" style="margin-top:1.5rem">' +
-    liveBtnHtml +
-    reportBtnHtml +
-    pptBtnHtml +
-    extraDocsHtml +
-    '          <a href="projects.html" class="secondary-btn">← All Projects</a>' +
-    "        </div>" +
-    "      </div>" +
-    heroMediaHtml +
-    "    </div>" +
+    '<div class="uc-crumb"><a href="index.html">The Box</a><span>/</span><a href="projects.html">Case Files</a><span>/</span><span>' + esc(proj.title) + "</span></div>" +
+    '<section class="uc-header">' +
+    '  <div class="uc-bar" style="background:' + esc(proj.barColor || "var(--yellow)") + '"></div>' +
+    '  <div class="uc-header-in">' +
+    '    <div class="uc-top-row"><span class="uc-cat">' + esc(proj.category) + '</span><div style="display:flex;gap:8px;align-items:center">' + liveBadge + '<span class="uc-stamp">SOLVED · ' + esc(proj.ticketId || "FILE") + "</span></div></div>" +
+    '    <h1 class="uc-title">' + esc(proj.title) + "</h1>" +
+    '    <p class="uc-tagline">' + esc(proj.tagline) + "</p>" +
+    '    <div class="uc-meta"><span>Role: ' + esc(proj.role) + "</span><span>Timeline: " + esc(proj.timeline) + "</span></div>" +
+    '    <div class="uc-actions">' + actionBtns.filter(Boolean).join("") + '<a class="btn sm" href="projects.html">All Case Files</a></div>' +
     "  </div>" +
     "</section>" +
     metricsHtml +
-    '<section class="case-section">' +
-    '  <div class="tape-row"><h2 class="tape yellow">01 · What Is It? 💡</h2></div>' +
-    '  <div class="case-box hard-shadow">' +
-    '    <p class="case-lead">' +
-    esc(proj.whatIsIt) +
-    "</p>" +
-    "  </div>" +
-    "</section>" +
-    '<section class="case-section">' +
-    '  <div class="tape-row"><h2 class="tape red">02 · Why Was It Built? 🎯</h2></div>' +
-    '  <div class="case-box hard-shadow">' +
-    '    <p class="case-lead">' +
-    esc(proj.whyBuilt) +
-    "</p>" +
-    "  </div>" +
-    "</section>" +
-    '<section class="case-section">' +
-    '  <div class="tape-row"><h2 class="tape green">03 · Build &amp; Quality Testing 🧪</h2></div>' +
-    '  <div class="case-box hard-shadow">' +
-    '    <p class="case-lead">' +
-    esc((proj.howBuiltAndTested && proj.howBuiltAndTested.summary) || "") +
-    "</p>" +
-    '    <div class="case-steps-grid">' +
+    heroMediaHtml +
+    '<div class="uc-duo">' +
+    '  <div class="uc-card"><div class="uc-k">01 · Why Built</div><h2>The Problem</h2><p>' + esc(proj.whyBuilt) + "</p></div>" +
+    '  <div class="uc-card"><div class="uc-k">02 · What It Is</div><h2>The Solution</h2><p>' + esc(proj.whatIsIt) + "</p></div>" +
+    "</div>" +
+    pmHtml +
     stepsHtml +
-    "</div>" +
-    "  </div>" +
-    evolutionHtml +
-    tcSectionHtml +
-    bugLogHtml +
-    '  <div class="proof-wrap">' +
-    '    <h3 class="proof-heading">📸 ' +
-    esc((proj.howBuiltAndTested && proj.howBuiltAndTested.proofTitle) || "Verification & Proof") +
-    "</h3>" +
-    '    <div class="proof-grid">' +
-    proofHtml +
-    "</div>" +
-    "  </div>" +
-    "</section>" +
-    '<section class="case-section">' +
-    '  <div class="tape-row"><h2 class="tape purple">04 · How It Helps 🌟</h2></div>' +
-    '  <div class="case-box hard-shadow">' +
-    '    <ul class="case-impact-list">' +
+    evoHtml +
+    qaHtml +
+    proofsHtml +
     helpsHtml +
-    "</ul>" +
-    "  </div>" +
-    pmDecisionHtml +
-    roadmapHtml +
-    "</section>" +
-    '<section class="case-section">' +
-    '  <div class="case-pager">' +
-    '    <a class="pager-card hard-shadow" href="project.html?id=' +
-    encodeURIComponent(prevProj.id) +
-    '">' +
-    '      <small>← Previous Project</small>' +
-    "      <strong>" +
-    esc(prevProj.categoryEmoji) +
-    " " +
-    esc(prevProj.title) +
-    "</strong>" +
-    "    </a>" +
-    '    <a class="pager-card hard-shadow pager-next" href="project.html?id=' +
-    encodeURIComponent(nextProj.id) +
-    '">' +
-    '      <small>Next Project →</small>' +
-    "      <strong>" +
-    esc(nextProj.categoryEmoji) +
-    " " +
-    esc(nextProj.title) +
-    "</strong>" +
-    "    </a>" +
-    "  </div>" +
-    "</section>";
+    '<nav class="uc-pager" aria-label="Case file navigation">' +
+    '  <a class="uc-page-link" href="project.html?id=' + encodeURIComponent(prevProj.id) + '"><small>← Previous Case</small><strong>' + esc(prevProj.title) + "</strong></a>" +
+    '  <a class="uc-page-link next" href="project.html?id=' + encodeURIComponent(nextProj.id) + '"><small>Next Case File →</small><strong>' + esc(nextProj.title) + "</strong></a>" +
+    "</nav>";
 
-  // Bug log renderer & filter
-  var bugListEl = document.getElementById("bugList");
-  var activeSev = "all";
-  function renderBugs() {
-    if (!bugListEl || !proj.bugLog) return;
-    var rows = proj.bugLog.filter(function (b) {
-      return activeSev === "all" || b.severity === activeSev;
-    });
-    bugListEl.innerHTML = rows
-      .map(function (b) {
-        return (
-          '<div class="bug-row hard-shadow">' +
-          '  <div class="bug-row-top">' +
-          '    <div class="bug-ids">' +
-          '      <span class="ticket-id">' +
-          esc(b.id) +
-          "</span>" +
-          '      <span class="sev-chip sev-' +
-          esc(b.severity.toLowerCase()) +
-          '">' +
-          esc(b.severity) +
-          "</span>" +
-          '      <span class="env-chip">' +
-          esc(b.env) +
-          "</span>" +
-          "    </div>" +
-          '    <span class="tc-status">' +
-          esc(b.status) +
-          "</span>" +
-          "  </div>" +
-          '  <div class="bug-title"><strong>Issue:</strong> ' +
-          esc(b.title) +
-          "</div>" +
-          '  <div class="bug-fix"><strong>Fix:</strong> ' +
-          esc(b.fix) +
-          "</div>" +
-          "</div>"
-        );
-      })
-      .join("");
-  }
-  if (bugListEl) {
-    renderBugs();
-    root.querySelectorAll("[data-sev]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        activeSev = btn.getAttribute("data-sev") || "all";
-        root.querySelectorAll("[data-sev]").forEach(function (b) {
-          b.classList.toggle("active", b === btn);
-        });
-        renderBugs();
-      });
-    });
+  /* Video play button */
+  var videoEl = document.getElementById("caseHeroVideo");
+  var playBtn = document.getElementById("caseVideoPlay");
+  if (videoEl && playBtn) {
+    playBtn.addEventListener("click", function () { playBtn.hidden = true; videoEl.play(); });
+    videoEl.addEventListener("play", function () { playBtn.hidden = true; });
+    videoEl.addEventListener("ended", function () { playBtn.hidden = false; });
   }
 
-  root.querySelectorAll(".tc-trigger").forEach(function (btn) {
+  /* QA accordion */
+  root.querySelectorAll(".uc-tc-btn").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var item = btn.closest(".tc-item");
+      var item = btn.closest(".uc-tc-item");
       if (!item) return;
-      var willOpen = !item.classList.contains("open");
-      item.classList.toggle("open", willOpen);
-      btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      var open = item.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(open));
     });
   });
 
+  var moreBtn = document.getElementById("qaMoreBtn");
+  if (moreBtn) {
+    moreBtn.addEventListener("click", function () {
+      root.querySelectorAll("[data-extra-qa]").forEach(function (el) { el.hidden = false; });
+      moreBtn.parentElement.remove();
+    });
+  }
+
+  /* Proof fallback + Lightbox */
   root.querySelectorAll("img[data-proof-img]").forEach(function (img) {
     img.addEventListener("error", function () {
-      img.hidden = true;
-      var fb = img.parentElement.querySelector(".illustrated-fallback");
-      if (fb) fb.hidden = false;
+      img.src = proj.character || "assets/characters/char-showing.png";
+      img.style.objectFit = "contain";
     });
   });
 
-  root.querySelectorAll(".proof-card").forEach(function (btn) {
+  root.querySelectorAll(".uc-proof").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var idx = parseInt(btn.getAttribute("data-proof-idx"), 10);
       var item = proofItems[idx];
-      if (!item || !window.VP_OPEN_LIGHTBOX) return;
-      window.VP_OPEN_LIGHTBOX({
-        meta: proj.title + " · " + (item.badge || "QA"),
-        title: item.label,
-        caption: item.caption,
-        image: item.image,
-        badge: item.badge,
-        fallbackCharacter: proj.character,
-        emoji: proj.categoryEmoji
-      });
+      if (item) openLb(item, proj);
     });
   });
-
-  var heroVideoEl = document.getElementById("caseHeroVideo");
-  var heroPlayBtn = document.getElementById("caseVideoPlay");
-  if (heroVideoEl && heroPlayBtn) {
-    heroPlayBtn.addEventListener("click", function () {
-      heroPlayBtn.hidden = true;
-      heroVideoEl.play();
-    });
-    heroVideoEl.addEventListener("play", function () {
-      heroPlayBtn.hidden = true;
-    });
-    heroVideoEl.addEventListener("ended", function () {
-      heroPlayBtn.hidden = false;
-    });
-  }
-
-  if (window.VP_BIND_CURSOR) {
-    window.VP_BIND_CURSOR(".proof-card,.pager-card,.resume-btn,.secondary-btn,.tc-trigger,.filter-btn,.video-play-overlay");
-  }
 })();

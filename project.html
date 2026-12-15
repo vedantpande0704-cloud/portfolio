@@ -3,50 +3,56 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Project Case Study — Vedant Pande</title>
-<meta name="description" content="Detailed project breakdown by Vedant Pande — what it is, why it was built, how it was tested, and how it helps." />
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23fde047' stroke='%23111827' stroke-width='5'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial Black,sans-serif' font-size='28' fill='%23111827'%3EVP.%3C/text%3E%3C/svg%3E" />
+<title>Case File — Vedant Pande</title>
+<meta name="description" content="Concise product and QA case file by Vedant Pande." />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C8935A'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial Black,Arial' font-weight='900' font-size='30' fill='%2316130F'%3Evp.%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fredoka+One&family=JetBrains+Mono:wght@600;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<script src="theme.js"></script>
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@600;700&family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,700..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="unboxed-sub.css">
 </head>
-<body class="case-study-page">
+<body>
 
-<div id="progress" aria-hidden="true"></div>
-<div id="cursor-outer" aria-hidden="true"></div>
-<div id="cursor-dot" aria-hidden="true"></div>
-
-<nav id="nav" aria-label="Main navigation">
-  <a href="index.html" class="logo">VP.</a>
-  <ul id="navList">
-    <li><a href="index.html">Overview</a></li>
-    <li><a href="experience.html">Experience</a></li>
-    <li><a href="projects.html" class="active">Projects</a></li>
-    <li><a href="journey.html">Wins &amp; Journey</a></li>
-    <li><a href="contact.html">Contact</a></li>
-  </ul>
-  <div class="nav-controls">
-    <button class="theme-pill" id="colorFlipperBtn" type="button" aria-label="Switch color theme">
-      <span class="theme-dot" aria-hidden="true"></span>
-      <span id="themeLabel">Classic Paper</span>
-    </button>
-    <button class="hamburger" id="hbBtn" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navList">☰</button>
+<header class="hn">
+  <div class="hn-in">
+    <a class="hn-back" href="index.html" aria-label="Back to Home Box" title="Back to Home Box">‹</a>
+    <a class="hn-word" href="index.html">vp.<i>FRAGILE</i></a>
+    <nav class="hn-links" aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="projects.html" class="on">Projects</a>
+      <a href="index.html#till">Career</a>
+      <a href="index.html#inside">About me</a>
+    </nav>
+    <a class="hn-btn hn-hi" href="index.html#siteFooter">Say hi</a>
+    <button class="hn-btn hn-menu" type="button" id="menuBtn" aria-expanded="false" aria-controls="menuSheet">Menu</button>
   </div>
-</nav>
-<div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
+  <nav class="hn-sheet" id="menuSheet" hidden aria-label="Site menu">
+    <a href="index.html">Home <span>THE BOX</span></a>
+    <a href="projects.html">All Case Files <span>PROJECTS</span></a>
+    <a href="index.html#till">Career &amp; Internships <span>RECEIPT</span></a>
+    <a href="index.html#inside">About &amp; Wins <span>NOTEBOOK</span></a>
+    <a href="index.html#siteFooter">Say hi <span>RETURN LABEL</span></a>
+  </nav>
+</header>
 
-<main id="projectRoot" class="case-main"></main>
+<main class="wrap" id="projectRoot"></main>
 
-<footer></footer>
+<footer class="uc-foot">
+  <span>© 2026 Vedant Pande · Case File</span>
+  <div class="uc-foot-links">
+    <a href="index.html">← Back to Unboxed Home</a>
+    <a href="projects.html">All Case Files</a>
+    <a href="mailto:vedantpande0704@gmail.com">Email</a>
+    <a href="https://docs.google.com/document/d/1heGO1lIgz7IrvO_qCM-1R4EzxKGx37bb7vQA1GVIBss/preview" target="_blank" rel="noopener">Resume ↗</a>
+  </div>
+</footer>
 
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
-  <div class="lightbox-card hard-shadow">
-    <button class="lb-close" id="lbClose" type="button" aria-label="Close preview">✕</button>
-    <div class="lb-media" id="lbMedia"></div>
-    <div class="lb-info">
-      <span class="lb-meta" id="lbMeta"></span>
+<div class="uc-lb" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+  <div class="uc-lb-card">
+    <button class="uc-lb-close" id="lbClose" type="button" aria-label="Close preview">✕</button>
+    <div id="lbMedia"></div>
+    <div class="uc-lb-info">
+      <small id="lbMeta"></small>
       <h3 id="lbTitle"></h3>
       <p id="lbCaption"></p>
     </div>
@@ -54,7 +60,6 @@
 </div>
 
 <script src="portfolio-data.js"></script>
-<script src="common.js"></script>
 <script src="project.js"></script>
 </body>
 </html>

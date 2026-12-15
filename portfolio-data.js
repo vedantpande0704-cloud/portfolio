@@ -729,7 +729,7 @@ window.PORTFOLIO_DATA = {
             label: "Organizer & Leaderboard Hub",
             caption: "Unifies participant records, sponsor tracking, and live judge scoring.",
             badge: "Live Platform",
-            image: "images/proof/kohost-dash.jpg"
+            image: "assets/characters/char-walking.png"
           }
         ]
       },
