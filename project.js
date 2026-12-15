@@ -1,6 +1,5 @@
 /* ==========================================================================
-   UNBOXED CASE FILE RENDERER (project.html?id=<slug>)
-   Clean, concise, scannable layout matching the Home page design system.
+   EDITORIAL CASE STUDY RENDERER (Harpreet CoWork & SALT layout system)
    ========================================================================== */
 (function () {
   var esc = function (str) {
@@ -22,7 +21,7 @@
     });
   }
 
-  /* Lightbox modal */
+  /* Lightbox */
   var lb = document.getElementById("lightbox");
   var lbClose = document.getElementById("lbClose");
   function closeLb() { if (lb) lb.hidden = true; }
@@ -45,209 +44,219 @@
 
   var params = new URLSearchParams(window.location.search);
   var requestedId = params.get("id");
-  var currentIndex = data.findIndex(function (p) { return p.id === requestedId; });
-  if (currentIndex === -1) currentIndex = 0;
+  var idx = data.findIndex(function (p) { return p.id === requestedId; });
+  if (idx === -1) idx = 0;
 
-  var proj = data[currentIndex];
-  var prevProj = data[(currentIndex - 1 + data.length) % data.length];
-  var nextProj = data[(currentIndex + 1) % data.length];
+  var proj = data[idx];
+  var nextProj = data[(idx + 1) % data.length];
 
-  document.title = proj.title + " — Case File · Vedant Pande";
+  /* Match exact 4 stamp accent colors from the cardboard box */
+  var ACCENTS = {
+    sharehat: "#1E8A4C",
+    "solar-cleaning-crm": "#29445B",
+    "hom-clickerx": "#E5484F",
+    kohost: "#2D5BE3"
+  };
+  var HOST_LABELS = {
+    sharehat: "sharehat.in · P2P Desktop & Mobile",
+    "solar-cleaning-crm": "solar.e204.store · Internal CRM",
+    "hom-clickerx": "HouseOfMesh_Automation_v2.xlsx · 30 SKUs",
+    kohost: "kohost.lovable.app · Event Operations"
+  };
+  var HERO_TITLES = {
+    sharehat: "Zero-login file transfer that works on the <em>first</em> tap.",
+    "solar-cleaning-crm": "Internal solar CRM built for <em>daily field</em> ops.",
+    "hom-clickerx": "One 6-sheet Excel &amp; 36-link PDF that proved <em>51%</em> margin.",
+    kohost: "One operations hub built for <em>real-time</em> college fests."
+  };
+  var SUMMARY_PROBLEM = {
+    sharehat: "Moving text & files across shared PCs forced risky logins, while early V1 dropped WebRTC tabs and lost received files on exit.",
+    "solar-cleaning-crm": "A two-partner solar wash team tracked 30-day cycles, unpaid bills, and 50/50 loan splits manually with zero budget for paid SaaS.",
+    "hom-clickerx": "Chat orders caused wrong-product typos while hidden filament, power & shipping fees hid real 3D-print unit profitability.",
+    kohost: "Running 30+ college competitions across disconnected score sheets caused manual tally collisions and sponsor tracking delays."
+  };
+  var SUMMARY_SHIPPED = {
+    sharehat: "V1 → V3 live web app + Chrome Side Panel with QR pairing, 30s connection watchdog, remembered devices & Hindi mode.",
+    "solar-cleaning-crm": "Right-sized internal CRM with 30-day cycle alerts, 1-tap WhatsApp deep links, exact-amount UPI QR & 50/50 loan ledgers.",
+    "hom-clickerx": "8-page tap-to-order PDF catalog (36 WhatsApp links) paired with a 6-sheet Excel costing, order & payback engine.",
+    kohost: "Unified organizer hub with sponsor status tracking, multi-judge concurrency scoring & live public leaderboards."
+  };
+  var SUMMARY_IMPACT = {
+    sharehat: "100+ real users tested · 24+ bugs fixed · reduced pairing from 4 clicks to 1.",
+    "solar-cleaning-crm": "100% of setup & equipment costs recovered · 14/18 logged field bugs fixed cleanly.",
+    "hom-clickerx": "17 orders audited (19 items) · proved 70% clicker margin vs 24% planters.",
+    kohost: "Rooted in 30+ events & BIZNOVA Fest (150+ participants) · zero score overwrites."
+  };
 
-  var liveBadge = proj.releaseStatus
-    ? '<span class="uc-badge"><span class="uc-live-dot"></span>' +
-      esc(proj.releaseStatus.state) + " · " + esc(proj.releaseStatus.version) + "</span>"
+  var acc = ACCENTS[proj.id] || "#1E8A4C";
+  document.documentElement.style.setProperty("--acc", acc);
+  document.title = proj.title + " — Vedant Pande";
+
+  var numStr = "0" + (idx + 1);
+  var statusHtml = proj.releaseStatus
+    ? '<span class="status-chip"><i></i>' + esc(proj.releaseStatus.state) + " · " + esc(proj.releaseStatus.version) + "</span>"
     : "";
 
-  var actionBtns = [
-    proj.liveUrl
-      ? '<a class="btn pri" href="' + esc(proj.liveUrl) + '" target="_blank" rel="noopener">' + esc(proj.liveLabel || "Open Live") + " ↗</a>"
-      : "",
-    proj.reportPdf
-      ? '<a class="btn ' + (proj.liveUrl ? "" : "pri") + '" href="' + esc(proj.reportPdf) + '" target="_blank" rel="noopener">' + esc(proj.reportLabel || "Read Report (PDF)") + " ↗</a>"
-      : "",
-    proj.reportPpt
-      ? '<a class="btn sm" href="' + esc(proj.reportPpt) + '" download>' + esc(proj.reportPptLabel || "Slides (PPTX)") + " ↓</a>"
-      : ""
+  var ctas = [
+    proj.liveUrl ? '<a class="btn pri" href="' + esc(proj.liveUrl) + '" target="_blank" rel="noopener">' + esc(proj.liveLabel || "Open live") + " ↗</a>" : "",
+    proj.reportPdf ? '<a class="btn hi" href="' + esc(proj.reportPdf) + '" target="_blank" rel="noopener">' + esc(proj.reportLabel || "Read report (PDF)") + " ↗</a>" : "",
+    proj.reportPpt ? '<a class="btn" href="' + esc(proj.reportPpt) + '" download>' + esc(proj.reportPptLabel || "Deck (PPTX)") + " ↓</a>" : ""
   ];
-  (proj.extraDocs || []).forEach(function (doc) {
-    actionBtns.push(
-      '<a class="btn sm" href="' + esc(doc.url) + '"' +
-      (doc.download ? " download" : ' target="_blank" rel="noopener"') + ">" +
-      esc(doc.label) + "</a>"
-    );
+  (proj.extraDocs || []).forEach(function (d) {
+    ctas.push('<a class="btn" href="' + esc(d.url) + '"' + (d.download ? " download" : ' target="_blank" rel="noopener"') + ">" + esc(d.label) + "</a>");
   });
 
-  var metricsHtml = "";
-  if (proj.metrics && proj.metrics.length) {
-    metricsHtml =
-      '<div class="uc-metrics">' +
+  var stageInner = proj.heroVideo
+    ? '<video id="caseHeroVideo" src="' + esc(proj.heroVideo) + '" poster="' + esc(proj.previewImage || "") + '" preload="metadata" playsinline controls></video>' +
+      '<button type="button" class="stage-play" id="caseVideoPlay" aria-label="Play demo video"><span>▶ Play product demo</span></button>'
+    : '<img src="' + esc(proj.previewImage || proj.character) + '" alt="' + esc(proj.title) + '" />';
+
+  var numsHtml = (proj.metrics && proj.metrics.length)
+    ? '<div class="w"><div class="nums">' +
       proj.metrics.slice(0, 4).map(function (m) {
-        return '<div class="uc-metric"><b>' + esc(m.value) + '</b><small>' + esc(m.label) + "</small></div>";
-      }).join("") +
-      "</div>";
-  }
+        return "<div><b>" + esc(m.value) + "</b><span>" + esc(m.label) + "</span></div>";
+      }).join("") + "</div></div>"
+    : "";
 
-  var heroMediaHtml = "";
-  if (proj.heroVideo) {
-    heroMediaHtml =
-      '<div class="uc-media">' +
-      '  <video id="caseHeroVideo" src="' + esc(proj.heroVideo) + '" poster="' + esc(proj.previewImage || "") + '" preload="metadata" playsinline controls></video>' +
-      '  <button type="button" class="uc-video-play" id="caseVideoPlay" aria-label="Play demo video"><span>▶ Play Demo</span></button>' +
-      "</div>";
-  } else if (proj.previewImage) {
-    heroMediaHtml =
-      '<div class="uc-media"><img src="' + esc(proj.previewImage) + '" alt="' + esc(proj.title) + ' preview" /></div>';
-  }
-
-  var pmHtml = proj.pmDecision
-    ? '<div class="uc-note">' +
-      '  <div class="uc-k">PM Decision · Trade-off</div>' +
-      '  <strong style="font-size:17px">' + esc(proj.pmDecision.title) + "</strong>" +
-      '  <div class="uc-note-grid">' +
-      '    <div class="uc-note-cell"><b>Idea</b><p>' + esc(proj.pmDecision.idea) + "</p></div>" +
-      '    <div class="uc-note-cell"><b>Friction</b><p>' + esc(proj.pmDecision.problem) + "</p></div>" +
-      '    <div class="uc-note-cell"><b>Call Made</b><p>' + esc(proj.pmDecision.decision) + "</p></div>" +
-      "  </div>" +
-      "</div>"
+  var decisionHtml = proj.pmDecision
+    ? '<div class="side-note"><b>PM Trade-Off · ' + esc(proj.pmDecision.title) + "</b>" +
+      "<p>" + esc(proj.pmDecision.problem) + " → <mark>" + esc(proj.pmDecision.decision) + "</mark></p></div>"
     : "";
 
   var steps = (proj.howBuiltAndTested && proj.howBuiltAndTested.steps) || [];
   var stepsHtml = steps.length
-    ? '<section class="uc-section"><div class="uc-slip">' +
-      '  <div class="uc-slip-head"><h2>How it was built &amp; tested</h2><span class="uc-badge">ORDER #' + esc(proj.ticketId || "CASE") + "</span></div>" +
-      steps.map(function (st, idx) {
-        return '<div class="uc-step-row"><span class="uc-num">0' + (idx + 1) + '</span><div><strong>' + esc(st.title) + '</strong><p>' + esc(st.detail) + "</p></div></div>";
+    ? '<section class="sec" id="sec-build"><div class="w">' +
+      '<p class="eb"><b>02</b> · How it was built</p>' +
+      '<h2>What changed from first draft to live use.</h2>' +
+      '<ol class="steps">' +
+      steps.map(function (st, i) {
+        return "<li><b>0" + (i + 1) + "</b><strong>" + esc(st.title) + "</strong>" + esc(st.detail) + "</li>";
       }).join("") +
-      "</div></section>"
+      "</ol></div></section>"
     : "";
 
-  var evoHtml = "";
-  if (proj.evolution && proj.evolution.length) {
-    evoHtml =
-      '<section class="uc-section"><div class="uc-slip">' +
-      '  <div class="uc-slip-head"><h2>V1 → V3 Evolution</h2><span class="uc-badge">3 ITERATIONS</span></div>' +
-      '  <div class="uc-table-wrap"><table class="uc-table">' +
-      "    <thead><tr><th>Area</th><th>V1</th><th>V2</th><th>V3 (Live)</th></tr></thead><tbody>" +
+  var evoHtml = (proj.evolution && proj.evolution.length)
+    ? '<section class="sec"><div class="w">' +
+      '<p class="eb">Iterations</p><h2>Three versions, side by side.</h2>' +
+      '<div class="clean-table-wrap"><table class="clean-table">' +
+      "<thead><tr><th>Area</th><th>V1</th><th>V2</th><th>V3 (Live)</th></tr></thead><tbody>" +
       proj.evolution.map(function (r) {
         return "<tr><td><strong>" + esc(r.aspect) + "</strong></td><td>" + esc(r.v1) + "</td><td>" + esc(r.v2) + '</td><td class="v3">' + esc(r.v3) + "</td></tr>";
       }).join("") +
-      "    </tbody></table></div></div></section>";
-  }
+      "</tbody></table></div></div></section>"
+    : "";
 
-  /* Combine Test Cases & Bugs cleanly — show top 4 by default with "Show more" toggle */
-  var testCases = (proj.howBuiltAndTested && proj.howBuiltAndTested.testCases) || [];
   var bugRows = proj.bugLog || [];
+  var testCases = (proj.howBuiltAndTested && proj.howBuiltAndTested.testCases) || [];
+  var qaItems = bugRows.length
+    ? bugRows.map(function (b) {
+        return {
+          code: b.id, title: b.title,
+          status: b.status || b.severity,
+          open: !/fix|pass/i.test(b.status || ""),
+          line1: "Environment: " + b.env + " · Severity: " + b.severity,
+          line2: "Resolution: " + b.fix
+        };
+      })
+    : testCases.map(function (tc) {
+        return {
+          code: tc.code, title: tc.area,
+          status: tc.status || "PASS", open: false,
+          line1: "Scenario: " + tc.scenario,
+          line2: "Verified: " + tc.expected
+        };
+      });
+
   var qaHtml = "";
-  if (testCases.length || bugRows.length) {
-    var envChips = (proj.testEnvs || []).slice(0, 4).map(function (e) {
-      return '<span class="uc-chip">' + esc(e) + "</span>";
-    }).join("");
-
-    var allQaItems = bugRows.length
-      ? bugRows.map(function (b) {
-          var isFixed = /fix|pass/i.test(b.status || "");
-          return {
-            code: b.id,
-            title: b.title,
-            badge: b.status || b.severity,
-            openClass: isFixed ? "" : " open",
-            a: "Environment: " + b.env + " (" + b.severity + ")",
-            b: "Fix / Status: " + b.fix
-          };
-        })
-      : testCases.map(function (tc) {
-          return {
-            code: tc.code,
-            title: tc.area,
-            badge: tc.status || "PASS",
-            openClass: "",
-            a: "Tested: " + tc.scenario,
-            b: "Result: " + tc.expected
-          };
-        });
-
-    var previewLimit = 4;
-    var hasExtra = allQaItems.length > previewLimit;
-    var rowsMarkup = allQaItems.map(function (item, idx) {
-      var hiddenAttr = idx >= previewLimit ? ' data-extra-qa hidden' : "";
-      var openCls = idx === 0 ? " open" : "";
-      return (
-        '<div class="uc-tc-item' + openCls + '"' + hiddenAttr + ">" +
-        '  <button type="button" class="uc-tc-btn" aria-expanded="' + (idx === 0 ? "true" : "false") + '">' +
-        '    <span class="uc-tc-left"><span class="uc-code">' + esc(item.code) + '</span><span class="uc-area">' + esc(item.title) + "</span></span>" +
-        '    <span class="uc-pass' + item.openClass + '">' + esc(item.badge) + "</span>" +
-        "  </button>" +
-        '  <div class="uc-tc-body"><div>' + esc(item.a) + '</div><div><strong>' + esc(item.b) + "</strong></div></div>" +
-        "</div>"
-      );
-    }).join("");
-
+  if (qaItems.length) {
+    var envChips = (proj.testEnvs || []).map(function (e) { return '<span class="uc-chip">' + esc(e) + "</span>"; }).join("");
+    var limit = 4;
     qaHtml =
-      '<section class="uc-section"><div class="uc-slip">' +
-      '  <div class="uc-qa-head"><strong>QA Verification &amp; Bugs (' + allQaItems.length + ')</strong>' +
-      (envChips ? '<div class="uc-envs">' + envChips + "</div>" : "") + "</div>" +
-      '  <div id="qaList">' + rowsMarkup + "</div>" +
-      (hasExtra ? '<div class="uc-more-wrap"><button type="button" class="btn sm" id="qaMoreBtn">Show all ' + allQaItems.length + " checks ↓</button></div>" : "") +
+      '<section class="sec" id="sec-qa"><div class="w">' +
+      '<p class="eb"><b>03</b> · QA Verification</p>' +
+      "<h2>Tested under failure before shipping.</h2>" +
+      (envChips ? '<div class="uc-envs">' + envChips + "</div>" : "") +
+      '<div class="qa-list" id="qaList">' +
+      qaItems.map(function (q, i) {
+        return (
+          '<div class="qa-row' + (i === 0 ? " open" : "") + '"' + (i >= limit ? " data-extra-qa hidden" : "") + ">" +
+          '  <button type="button" class="qa-btn" aria-expanded="' + (i === 0 ? "true" : "false") + '">' +
+          '    <span class="qa-left"><span class="qa-code">' + esc(q.code) + '</span><span class="qa-title">' + esc(q.title) + "</span></span>" +
+          '    <span class="qa-tag' + (q.open ? " open" : "") + '">' + esc(q.status) + "</span>" +
+          "  </button>" +
+          '  <div class="qa-body"><span>' + esc(q.line1) + "</span><strong>" + esc(q.line2) + "</strong></div>" +
+          "</div>"
+        );
+      }).join("") +
+      "</div>" +
+      (qaItems.length > limit ? '<div class="qa-more"><button type="button" class="btn sm" id="qaMoreBtn">Show all ' + qaItems.length + " logged checks ↓</button></div>" : "") +
       "</div></section>";
   }
 
-  /* Visual Proof Exhibits (max 6 crisp cards, lightbox zoom) */
   var proofItems = ((proj.howBuiltAndTested && proj.howBuiltAndTested.proofItems) || []).slice(0, 6);
-  var proofsHtml = "";
-  if (proofItems.length) {
-    proofsHtml =
-      '<section class="uc-section">' +
-      '  <div class="uc-k" style="margin-bottom:10px">Exhibits &amp; Screenshots (Click to zoom)</div>' +
-      '  <div class="uc-proofs">' +
-      proofItems.map(function (it, idx) {
+  var exhibitsHtml = proofItems.length
+    ? '<section class="sec" id="sec-proof"><div class="w">' +
+      '<p class="eb"><b>04</b> · Exhibits</p>' +
+      "<h2>Screens &amp; real output from the build.</h2>" +
+      '<div class="ex-grid">' +
+      proofItems.map(function (it, i) {
         return (
-          '<button type="button" class="uc-proof" data-proof-idx="' + idx + '">' +
-          '  <div class="uc-proof-img"><img src="' + esc(it.image) + '" alt="' + esc(it.label) + '" data-proof-img /></div>' +
+          '<button type="button" class="ex-card" data-proof-idx="' + i + '">' +
+          '  <div class="ex-shot"><img src="' + esc(it.image) + '" alt="' + esc(it.label) + '" data-proof-img /></div>' +
           "  <strong>" + esc(it.label) + "</strong>" +
           "  <small>" + esc(it.caption) + "</small>" +
           "</button>"
         );
       }).join("") +
-      "  </div></section>";
-  }
-
-  var helpsHtml = (proj.howItHelps || []).length
-    ? '<section class="uc-section"><div class="uc-card"><div class="uc-k">Impact</div><ul class="uc-list">' +
-      proj.howItHelps.slice(0, 3).map(function (h) { return "<li>" + esc(h) + "</li>"; }).join("") +
-      "</ul></div></section>"
+      "</div></div></section>"
     : "";
 
   root.innerHTML =
-    '<div class="uc-crumb"><a href="index.html">The Box</a><span>/</span><a href="projects.html">Case Files</a><span>/</span><span>' + esc(proj.title) + "</span></div>" +
-    '<section class="uc-header">' +
-    '  <div class="uc-bar" style="background:' + esc(proj.barColor || "var(--yellow)") + '"></div>' +
-    '  <div class="uc-header-in">' +
-    '    <div class="uc-top-row"><span class="uc-cat">' + esc(proj.category) + '</span><div style="display:flex;gap:8px;align-items:center">' + liveBadge + '<span class="uc-stamp">SOLVED · ' + esc(proj.ticketId || "FILE") + "</span></div></div>" +
-    '    <h1 class="uc-title">' + esc(proj.title) + "</h1>" +
-    '    <p class="uc-tagline">' + esc(proj.tagline) + "</p>" +
-    '    <div class="uc-meta"><span>Role: ' + esc(proj.role) + "</span><span>Timeline: " + esc(proj.timeline) + "</span></div>" +
-    '    <div class="uc-actions">' + actionBtns.filter(Boolean).join("") + '<a class="btn sm" href="projects.html">All Case Files</a></div>' +
+    '<nav class="casebar" aria-label="Case sections"><div class="casebar-in">' +
+    '  <span class="casebar-id"><b>' + numStr + "</b> " + esc(proj.title) + "</span>" +
+    '  <a href="#sec-overview">Start</a>' +
+    '  <a href="#sec-why">Problem &amp; decision</a>' +
+    '  <a href="#sec-build">How built</a>' +
+    (qaItems.length ? '<a href="#sec-qa">QA checks</a>' : "") +
+    (proofItems.length ? '<a href="#sec-proof">Exhibits</a>' : "") +
+    "</div></nav>" +
+
+    '<section class="x-hero" id="sec-overview"><div class="w">' +
+    '  <p class="eb"><b>Case study</b> · ' + esc(proj.title) + " · " + esc(proj.timeline) + "</p>" +
+    '  <h1 class="x-h1">' + (HERO_TITLES[proj.id] || esc(proj.title)) + "</h1>" +
+    '  <p class="x-sub">' + esc(proj.tagline) + "</p>" +
+    '  <dl class="x-band">' +
+    '    <div><dt>Problem</dt><dd>' + esc(SUMMARY_PROBLEM[proj.id] || proj.whyBuilt) + "</dd></div>" +
+    '    <div><dt>Role</dt><dd>' + esc(proj.role) + "</dd></div>" +
+    '    <div><dt>Shipped</dt><dd>' + esc(SUMMARY_SHIPPED[proj.id] || proj.whatIsIt) + "</dd></div>" +
+    '    <div><dt>Impact</dt><dd><mark>' + esc(SUMMARY_IMPACT[proj.id] || "") + "</mark></dd></div>" +
+    "  </dl>" +
+    '  <div class="x-cta">' + ctas.filter(Boolean).join("") + statusHtml + "</div>" +
+    '</div><div class="w wide">' +
+    '  <div class="stage-frame">' +
+    '    <div class="stage-chrome"><span class="stage-dots"><i></i><i></i><i></i></span><span class="stage-url">' + esc(HOST_LABELS[proj.id] || proj.title) + "</span></div>" +
+    '    <div class="stage-media">' + stageInner + "</div>" +
     "  </div>" +
-    "</section>" +
-    metricsHtml +
-    heroMediaHtml +
-    '<div class="uc-duo">' +
-    '  <div class="uc-card"><div class="uc-k">01 · Why Built</div><h2>The Problem</h2><p>' + esc(proj.whyBuilt) + "</p></div>" +
-    '  <div class="uc-card"><div class="uc-k">02 · What It Is</div><h2>The Solution</h2><p>' + esc(proj.whatIsIt) + "</p></div>" +
-    "</div>" +
-    pmHtml +
+    '  <p class="stage-cap">Captured from the real product &amp; documentation files.</p>' +
+    "</div></section>" +
+
+    numsHtml +
+
+    '<section class="sec" id="sec-why"><div class="w two">' +
+    '  <div><p class="eb"><b>01</b> · Context</p><h2>Why build it from scratch?</h2></div>' +
+    '  <div><p class="quote">' + esc(proj.whyBuilt) + "</p><p>" + esc(proj.whatIsIt) + "</p>" + decisionHtml + "</div>" +
+    "</div></section>" +
+
     stepsHtml +
     evoHtml +
     qaHtml +
-    proofsHtml +
-    helpsHtml +
-    '<nav class="uc-pager" aria-label="Case file navigation">' +
-    '  <a class="uc-page-link" href="project.html?id=' + encodeURIComponent(prevProj.id) + '"><small>← Previous Case</small><strong>' + esc(prevProj.title) + "</strong></a>" +
-    '  <a class="uc-page-link next" href="project.html?id=' + encodeURIComponent(nextProj.id) + '"><small>Next Case File →</small><strong>' + esc(nextProj.title) + "</strong></a>" +
-    "</nav>";
+    exhibitsHtml +
 
-  /* Video play button */
+    '<div class="w"><nav class="next" aria-label="More case studies">' +
+    '  <a href="project.html?id=' + encodeURIComponent(nextProj.id) + '"><span class="k">Next case study</span><span class="t">' + esc(nextProj.title) + " →</span></a>" +
+    '  <a href="index.html"><span class="k">All work</span><span class="t">Back to the box</span></a>' +
+    "</nav></div>";
+
   var videoEl = document.getElementById("caseHeroVideo");
   var playBtn = document.getElementById("caseVideoPlay");
   if (videoEl && playBtn) {
@@ -256,12 +265,11 @@
     videoEl.addEventListener("ended", function () { playBtn.hidden = false; });
   }
 
-  /* QA accordion */
-  root.querySelectorAll(".uc-tc-btn").forEach(function (btn) {
+  root.querySelectorAll(".qa-btn").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var item = btn.closest(".uc-tc-item");
-      if (!item) return;
-      var open = item.classList.toggle("open");
+      var row = btn.closest(".qa-row");
+      if (!row) return;
+      var open = row.classList.toggle("open");
       btn.setAttribute("aria-expanded", String(open));
     });
   });
@@ -274,7 +282,6 @@
     });
   }
 
-  /* Proof fallback + Lightbox */
   root.querySelectorAll("img[data-proof-img]").forEach(function (img) {
     img.addEventListener("error", function () {
       img.src = proj.character || "assets/characters/char-showing.png";
@@ -282,11 +289,10 @@
     });
   });
 
-  root.querySelectorAll(".uc-proof").forEach(function (btn) {
+  root.querySelectorAll(".ex-card").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var idx = parseInt(btn.getAttribute("data-proof-idx"), 10);
-      var item = proofItems[idx];
-      if (item) openLb(item, proj);
+      var i = parseInt(btn.getAttribute("data-proof-idx"), 10);
+      if (proofItems[i]) openLb(proofItems[i], proj);
     });
   });
 })();

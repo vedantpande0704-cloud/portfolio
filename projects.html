@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C8935A'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial Black,Arial' font-weight='900' font-size='30' fill='%2316130F'%3Evp.%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@600;700&family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,700..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,700..900;1,9..144,600..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="unboxed-sub.css">
 </head>
 <body>
@@ -19,7 +19,7 @@
     <a class="hn-word" href="index.html">vp.<i>FRAGILE</i></a>
     <nav class="hn-links" aria-label="Site">
       <a href="index.html">Home</a>
-      <a href="projects.html" class="on">Projects</a>
+      <a href="projects.html" class="on">Work</a>
       <a href="index.html#till">Career</a>
       <a href="index.html#inside">About me</a>
     </nav>
@@ -28,37 +28,36 @@
   </div>
   <nav class="hn-sheet" id="menuSheet" hidden aria-label="Site menu">
     <a href="index.html">Home <span>THE BOX</span></a>
-    <a href="projects.html">All Case Files <span>PROJECTS</span></a>
+    <a href="projects.html">All Case Files <span>WORK</span></a>
     <a href="index.html#till">Career &amp; Internships <span>RECEIPT</span></a>
     <a href="index.html#inside">About &amp; Wins <span>NOTEBOOK</span></a>
     <a href="index.html#siteFooter">Say hi <span>RETURN LABEL</span></a>
   </nav>
 </header>
 
-<main class="wrap">
-  <div class="uc-crumb"><a href="index.html">The Box</a><span>/</span><span>Case Files</span></div>
-  <div class="uc-header">
-    <div class="uc-bar" style="background:var(--yellow)"></div>
-    <div class="uc-header-in">
-      <span class="uc-cat">Work Archive · 4 Case Files</span>
-      <h1 class="uc-title">Four builds, unboxed &amp; documented.</h1>
-      <p class="uc-tagline">Tap any case file for the concise problem, solution, QA test logs, live demos, and PDF decks.</p>
+<main>
+  <section class="x-hero" style="padding-bottom:8px">
+    <div class="w">
+      <p class="eb"><b>Work archive</b> · 4 shipped case studies</p>
+      <h1 class="x-h1">Four builds, tested in <em>real</em> use.</h1>
+      <p class="x-sub">Open any case study for the problem, decisions, QA verification checks, demo video, and source PDFs.</p>
+      <div class="uc-filters" role="tablist" aria-label="Filter case files">
+        <button type="button" class="uc-filter on" data-filter="all">All Files (4)</button>
+        <button type="button" class="uc-filter" data-filter="product">Product, CRM &amp; QA</button>
+        <button type="button" class="uc-filter" data-filter="digital">Event Tech</button>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <div class="uc-filters" role="tablist" aria-label="Filter case files">
-    <button type="button" class="uc-filter on" data-filter="all">All Files (4)</button>
-    <button type="button" class="uc-filter" data-filter="product">Product, CRM &amp; QA</button>
-    <button type="button" class="uc-filter" data-filter="digital">Event Tech</button>
-  </div>
-
-  <div class="uc-grid" id="projectsGrid"></div>
+  <section class="w">
+    <div class="uc-grid" id="projectsGrid"></div>
+  </section>
 </main>
 
 <footer class="uc-foot">
-  <span>© 2026 Vedant Pande · Case Files</span>
+  <span>© 2026 Vedant Pande · Work</span>
   <div class="uc-foot-links">
-    <a href="index.html">← Back to Unboxed Home</a>
+    <a href="index.html">Back to the box</a>
     <a href="mailto:vedantpande0704@gmail.com">Email</a>
     <a href="https://docs.google.com/document/d/1heGO1lIgz7IrvO_qCM-1R4EzxKGx37bb7vQA1GVIBss/preview" target="_blank" rel="noopener">Resume ↗</a>
     <a href="https://www.linkedin.com/in/vedant-pande-digital-marketing/" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -78,6 +77,7 @@
     });
   }
 
+  var ACCENTS = { sharehat: "#1E8A4C", "solar-cleaning-crm": "#29445B", "hom-clickerx": "#E5484F", kohost: "#2D5BE3" };
   var projects = (window.PORTFOLIO_DATA && window.PORTFOLIO_DATA.projects) || [];
   var grid = document.getElementById("projectsGrid");
   var current = "all";
@@ -91,21 +91,18 @@
     var list = projects.filter(function (p) { return current === "all" || p.filterGroup === current; });
     grid.innerHTML = list.map(function (p) {
       var thumb = p.previewImage
-        ? '<img src="' + esc(p.previewImage) + '" alt="' + esc(p.title) + '" loading="lazy" />'
-        : '<img src="' + esc(p.character || "assets/characters/char-walking.png") + '" alt="' + esc(p.title) + '" loading="lazy" />';
-      var tags = (p.tags || []).slice(0, 3).map(function (t) {
-        return '<span class="uc-chip">' + esc(t) + "</span>";
-      }).join("");
+        ? '<img src="' + esc(p.previewImage) + '" alt="' + esc(p.title) + '" />'
+        : '<img src="' + esc(p.character || "assets/characters/char-walking.png") + '" alt="' + esc(p.title) + '" />';
+      var col = ACCENTS[p.id] || "#1E8A4C";
       return (
-        '<a class="uc-proj" href="project.html?id=' + encodeURIComponent(p.id) + '">' +
-        '  <div class="uc-bar" style="background:' + esc(p.barColor || "var(--yellow)") + '"></div>' +
-        '  <div class="uc-proj-thumb">' + thumb + "</div>" +
-        '  <div class="uc-proj-body">' +
-        '    <div class="uc-top-row"><span class="uc-cat">' + esc(p.category) + '</span><span class="uc-code">' + esc(p.ticketId || "CASE") + "</span></div>" +
-        '    <h2 class="uc-proj-title">' + esc(p.title) + "</h2>" +
-        '    <p class="uc-proj-desc">' + esc(p.tagline) + "</p>" +
-        '    <div class="uc-proj-tags">' + tags + "</div>" +
-        '    <div class="uc-proj-foot"><span>' + esc(p.timeline) + "</span><span>Open case file →</span></div>" +
+        '<a class="uc-card-link" href="project.html?id=' + encodeURIComponent(p.id) + '">' +
+        '  <div class="uc-card-bar" style="background:' + col + '"></div>' +
+        '  <div class="uc-card-thumb">' + thumb + "</div>" +
+        '  <div class="uc-card-body">' +
+        '    <div class="uc-card-top"><span class="eb">' + esc(p.category) + '</span><span class="qa-code">' + esc(p.ticketId || "CASE") + "</span></div>" +
+        '    <h2 class="uc-card-title">' + esc(p.title) + "</h2>" +
+        '    <p class="uc-card-desc">' + esc(p.tagline) + "</p>" +
+        '    <div class="uc-card-foot"><span>' + esc(p.timeline) + '</span><span style="color:' + col + '">Read case study →</span></div>' +
         "  </div>" +
         "</a>"
       );

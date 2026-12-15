@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C8935A'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial Black,Arial' font-weight='900' font-size='30' fill='%2316130F'%3Evp.%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@600;700&family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,700..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,700..900;1,9..144,600..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="unboxed-sub.css">
 </head>
 <body>
@@ -19,7 +19,7 @@
     <a class="hn-word" href="index.html">vp.<i>FRAGILE</i></a>
     <nav class="hn-links" aria-label="Site">
       <a href="index.html">Home</a>
-      <a href="projects.html">Projects</a>
+      <a href="projects.html">Work</a>
       <a href="index.html#till">Career</a>
       <a href="index.html#inside" class="on">About me</a>
     </nav>
@@ -28,39 +28,38 @@
   </div>
   <nav class="hn-sheet" id="menuSheet" hidden aria-label="Site menu">
     <a href="index.html">Home <span>THE BOX</span></a>
-    <a href="projects.html">All Case Files <span>PROJECTS</span></a>
+    <a href="projects.html">All Case Files <span>WORK</span></a>
     <a href="index.html#till">Career &amp; Internships <span>RECEIPT</span></a>
     <a href="index.html#inside">About &amp; Wins <span>NOTEBOOK</span></a>
     <a href="index.html#siteFooter">Say hi <span>RETURN LABEL</span></a>
   </nav>
 </header>
 
-<main class="wrap">
-  <div class="uc-crumb"><a href="index.html">The Box</a><span>/</span><a href="index.html#inside">Notebook</a><span>/</span><span>Milestones &amp; Wins</span></div>
-  <div class="uc-header">
-    <div class="uc-bar" style="background:var(--blue)"></div>
-    <div class="uc-header-in">
-      <span class="uc-cat">Verified Milestones · Events &amp; Research</span>
-      <h1 class="uc-title">Milestones, fests &amp; wins.</h1>
-      <p class="uc-tagline">Campus leadership, IIT Bombay competitions, Student of the Year, and solo published IJFMR research.</p>
+<main>
+  <section class="x-hero" style="padding-bottom:8px">
+    <div class="w">
+      <p class="eb"><b>Verified milestones</b> · Events, wins &amp; research</p>
+      <h1 class="x-h1">Campus leadership, competitions &amp; <em>published</em> work.</h1>
+      <p class="x-sub">Real photos and verifiable milestones from Saraswati College, IIT Bombay E-Cell, StockGro BIZNOVA, and IJFMR.</p>
+      <div class="uc-filters" role="tablist" aria-label="Filter milestones">
+        <button type="button" class="uc-filter on" data-filter="all">All (6)</button>
+        <button type="button" class="uc-filter" data-filter="fest">Fest &amp; Leadership</button>
+        <button type="button" class="uc-filter" data-filter="awards">Awards &amp; Wins</button>
+        <button type="button" class="uc-filter" data-filter="campus">Product &amp; Campus</button>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <div class="uc-filters" role="tablist" aria-label="Filter milestones">
-    <button type="button" class="uc-filter on" data-filter="all">All (6)</button>
-    <button type="button" class="uc-filter" data-filter="fest">Fest &amp; Leadership</button>
-    <button type="button" class="uc-filter" data-filter="awards">Awards &amp; Wins</button>
-    <button type="button" class="uc-filter" data-filter="campus">Product &amp; Campus</button>
-  </div>
-
-  <div class="uc-jgrid" id="journeyGrid"></div>
+  <section class="w">
+    <div class="uc-jgrid" id="journeyGrid"></div>
+  </section>
 </main>
 
 <footer class="uc-foot">
-  <span>© 2026 Vedant Pande · Milestones &amp; Research</span>
+  <span>© 2026 Vedant Pande · Milestones</span>
   <div class="uc-foot-links">
-    <a href="index.html">← Back to Unboxed Home</a>
-    <a href="projects.html">All Case Files</a>
+    <a href="index.html">Back to the box</a>
+    <a href="projects.html">All work</a>
     <a href="researchpaper.pdf" target="_blank" rel="noopener">IJFMR Paper (PDF) ↗</a>
     <a href="mailto:vedantpande0704@gmail.com">Email</a>
   </div>
@@ -128,11 +127,11 @@
         : "";
       return (
         '<article class="uc-jcard">' +
-        '  <div class="uc-bar" style="background:' + esc(item.accent || "var(--yellow)") + '"></div>' +
+        '  <div class="uc-card-bar" style="background:' + esc(item.accent || "#FFD23F") + '"></div>' +
         media +
         '  <div class="uc-jbody">' +
-        '    <div class="uc-top-row"><span class="uc-cat">' + esc(item.categoryLabel) + " · " + esc(item.year) + '</span>' +
-        (item.badge ? '<span class="uc-code">' + esc(item.badge) + "</span>" : "") + "</div>" +
+        '    <div class="uc-card-top"><span class="eb">' + esc(item.categoryLabel) + " · " + esc(item.year) + '</span>' +
+        (item.badge ? '<span class="qa-code">' + esc(item.badge) + "</span>" : "") + "</div>" +
         "    <h2>" + esc(item.title) + "</h2>" +
         "    <p>" + esc(item.caption) + "</p>" +
         links +
