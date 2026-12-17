@@ -66,8 +66,8 @@
     set: function (k, v) { try { localStorage.setItem("wb4:" + k, JSON.stringify(v)); } catch (e) {} }
   };
 
-  var cfg = Object.assign({ avatar: "01", on: true }, store.get("semi", {}));
-  if (!/^(0[1-9]|1[0-2])$/.test(cfg.avatar || "")) cfg.avatar = "01";
+  var cfg = Object.assign({ avatar: "09", on: true }, store.get("semi", {}));
+  if (!/^(0[1-9]|1[0-2])$/.test(cfg.avatar || "")) cfg.avatar = "09";
 
   var comp = ZyroAvatar.createCompanion(host);
   var sayTm;

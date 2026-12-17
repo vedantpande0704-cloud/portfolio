@@ -1407,8 +1407,8 @@ class Buddy {
 }
 
 /* ================= Semi settings ================= */
-const cfg = Object.assign({avatar:'01', on:true}, store.get('semi', {}));
-if (!/^(0[1-9]|1[0-2])$/.test(cfg.avatar || '')) cfg.avatar = '01';
+const cfg = Object.assign({avatar:'09', on:true}, store.get('semi', {}));
+if (!/^(0[1-9]|1[0-2])$/.test(cfg.avatar || '')) cfg.avatar = '09';
 const companion = $('#semi'), bubble = $('#semi-say');
 const comp = ZyroAvatar.createCompanion(companion);
 function build(){
