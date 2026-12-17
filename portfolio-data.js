@@ -12,7 +12,7 @@ window.PORTFOLIO_DATA = {
       severity: "CRITICAL FLOW",
       env: "iOS Safari · Android · Desktop",
       badge: "sharehat.in · 100+ Users · 24+ Bugs Fixed",
-      character: "assets/characters/char-laptop.png",
+      character: "assets/characters/char-laptop.webp",
       issue:
         "V1 dropped pairing on tab switches & screen locks; QR timer ticks restarted the scanner; typos showed 'room full'; exit wiped unsaved files.",
       testApproach:
@@ -29,7 +29,7 @@ window.PORTFOLIO_DATA = {
       severity: "HARDWARE + EXCEL",
       env: "Hardware · 6-Sheet Excel",
       badge: "HOM CLICKERX · 51% Margin · 30 SKUs",
-      character: "assets/characters/char-showing.png",
+      character: "assets/characters/char-showing.webp",
       issue:
         "Fidget keychains risk loose switches/clasps while hidden filament, electricity, shipping & Meesho fees erode 3D-print margins.",
       testApproach:
@@ -46,7 +46,7 @@ window.PORTFOLIO_DATA = {
       severity: "LIVE DAILY OPS",
       env: "Mobile Web · solar.e204.store",
       badge: "Vikram Solar CRM · 100% Cost Recovered",
-      character: "assets/characters/char-reading.png",
+      character: "assets/characters/char-reading.webp",
       issue:
         "A two-partner solar cleaning team tracked 30-day wash cycles, unpaid bills, and 50/50 loan splits manually—risking missed follow-ups and miscounted totals.",
       testApproach:
@@ -65,7 +65,7 @@ window.PORTFOLIO_DATA = {
       category: "Flagship Product · P2P & QA",
       categoryEmoji: "🎩",
       barColor: "var(--purple)",
-      character: "assets/characters/char-laptop.png",
+      character: "assets/characters/char-laptop.webp",
       characterAlt: "Vedant building and testing ShareHat",
       title: "ShareHat (sharehat.in)",
       tagline: "Send text & files between any two devices—no app, no login, nothing stored. Tested with 100+ users.",
@@ -79,7 +79,7 @@ window.PORTFOLIO_DATA = {
       liveLabel: "Open sharehat.in",
       reportPdf: "assets/ShareHat-Product-Report.pdf",
       reportLabel: "Read Full 12-Slide Report (PDF)",
-      previewImage: "images/proof/sharehat-hero.png",
+      previewImage: "images/proof/sharehat-hero.webp",
       heroVideo: "vedioofsharehat.mp4",
       metrics: [
         { value: "LIVE", label: "sharehat.in" },
@@ -198,13 +198,13 @@ window.PORTFOLIO_DATA = {
             label: "V3 Live Product — Desktop & Mobile",
             caption: "Connect-first UI with 6-character code, QR pairing, and encrypted live file chat.",
             badge: "V3 · sharehat.in",
-            image: "images/proof/sharehat-hero.png"
+            image: "images/proof/sharehat-hero.webp"
           },
           {
             label: "V1 ClipBoard (First Build)",
             caption: "Initial 3-column prototype that proved 6-digit + QR zero-login demand.",
             badge: "Version 1",
-            image: "images/proof/sharehat-v1.png"
+            image: "images/proof/sharehat-v1.webp"
           },
           {
             label: "V2 ShareHat Redesign",
@@ -305,7 +305,7 @@ window.PORTFOLIO_DATA = {
       category: "SMB CRM · Product & QA",
       categoryEmoji: "☀️",
       barColor: "var(--blue)",
-      character: "assets/characters/char-reading.png",
+      character: "assets/characters/char-reading.webp",
       characterAlt: "Vedant designing Vikram Solar Cleaning CRM",
       title: "Vikram Solar Cleaning CRM",
       tagline: "Right-sized internal CRM for a two-partner solar cleaning firm—30-day cycles, WhatsApp links, UPI QR billing & 50/50 splits.",
@@ -321,7 +321,7 @@ window.PORTFOLIO_DATA = {
       reportLabel: "Read 11-Slide Case Study (PDF)",
       reportPpt: "vikramsoalrcleanng.pptx",
       reportPptLabel: "Download Slides (PPTX)",
-      previewImage: "logovikram.png",
+      previewImage: "logovikram.webp",
       metrics: [
         { value: "5", label: "Active Customers" },
         { value: "₹5,900", label: "Collected This Month" },
@@ -400,7 +400,7 @@ window.PORTFOLIO_DATA = {
             label: "Overview Dashboard & Investment Recovery",
             caption: "Shows active customers (5), monthly revenue (₹5,900), cleanings due, and 100% equipment cost recovery.",
             badge: "Overview UI",
-            image: "images/proof/solar-overview.png"
+            image: "images/proof/solar-overview.webp"
           },
           {
             label: "Customer Directory & Profile Cards",
@@ -511,7 +511,7 @@ window.PORTFOLIO_DATA = {
       category: "Product Ops · Excel & QA",
       categoryEmoji: "📦",
       barColor: "var(--yellow)",
-      character: "assets/characters/char-showing.png",
+      character: "assets/characters/char-showing.webp",
       characterAlt: "Vedant presenting House of Mesh & HOM CLICKERX",
       title: "HOM CLICKERX (House of Mesh)",
       tagline: "3D-printed clicker keychains, planters & vases—30-SKU catalog, 6-sheet Excel costing/ROI system & 51% tracked margin.",
@@ -531,7 +531,7 @@ window.PORTFOLIO_DATA = {
         { label: "📘 Tap-to-Order Catalog (36 Links PDF)", url: "House Of Mesh.pdf" },
         { label: "📈 6-Sheet Automation Workbook (XLSX)", url: "HouseOfMesh_Automation_v2.xlsx", download: true }
       ],
-      previewImage: "images/proof/hom-cover.png",
+      previewImage: "images/proof/hom-cover.webp",
       metrics: [
         { value: "17", label: "Orders Tracked (Apr–Jun)" },
         { value: "19", label: "Items Sold · 4 Categories" },
@@ -596,7 +596,7 @@ window.PORTFOLIO_DATA = {
             label: "House of Mesh Catalog Cover",
             caption: "Brand system covering HOM CLICKERX, Lamps & Keychains with 3-step WhatsApp ordering.",
             badge: "Catalog · 8 Pages",
-            image: "images/proof/hom-cover.png"
+            image: "images/proof/hom-cover.webp"
           },
           {
             label: "SKU HOMCK002 — Cute Dubu Clicker",
@@ -680,62 +680,69 @@ window.PORTFOLIO_DATA = {
       }
     },
     {
-      id: "kohost",
-      ticketId: "EVT-07",
+      id: "edu-guides-nda",
+      ticketId: "NDA-04",
       filterGroup: "digital",
-      category: "Event Tech · Product",
-      categoryEmoji: "💻",
+      category: "Curriculum Design · Print QA",
+      categoryEmoji: "📘",
       barColor: "var(--blue)",
-      character: "assets/characters/char-walking.png",
-      characterAlt: "Vedant coordinating events with Kohost",
-      title: "Kohost Platform",
-      tagline: "All-in-one student event operations hub for sponsorships, judges, and live leaderboards.",
-      role: "Product Designer · Event Ops",
-      timeline: "2025",
-      statusLabel: "Live Web Platform",
-      tags: ["Event Tech", "Leaderboard", "Sponsorships", "Workflow QA"],
-      liveUrl: "https://kohost.lovable.app",
-      liveLabel: "Open Kohost Platform",
+      character: "assets/characters/char-reading.webp",
+      characterAlt: "Vedant reviewing bilingual curriculum guides",
+      title: "Grades 6–10 Learning Guides (NDA)",
+      tagline: "Illustration, Marathi & English formatting, and CMYK print QA for 8 multi-grade guides under NDA.",
+      role: "Freelance Designer & Illustrator",
+      timeline: "2026 (Under NDA)",
+      statusLabel: "Delivered · Under NDA",
+      tags: ["Print QA", "Illustration", "Marathi & English", "CMYK Layout"],
+      liveUrl: "",
+      liveLabel: "Protected under NDA",
       previewImage: "",
       whatIsIt:
-        "Kohost is an event management platform built for college fests and competitions—unifying sponsor tracking, judge scoring, co-host coordination, participant records, and live leaderboards.",
+        "Freelance production of 8 multi-grade student learning guides (Grades 6–10) for an education NGO: 3 Marathi guides with custom chapter and character illustrations, plus 5 English guides formatted for print-ready CMYK delivery.",
       whyBuilt:
-        "After leading 30+ college events and directing BIZNOVA, managing judges, sponsors, and scores across disconnected spreadsheets caused delays. Kohost centralizes event operations.",
+        "Multi-grade educational workbooks require strict visual consistency across chapters, accurate bilingual typography (Marathi & English), and error-free pre-press alignment so teachers and students can use them smoothly in print.",
       howBuiltAndTested: {
         summary:
-          "Designed directly from E-Cell and fest-director operational bottlenecks and validated against multi-round competition flows.",
+          "Executed end-to-end visual design, illustration consistency, and multi-round stakeholder QA across all 8 guides. Client identity, partner details, and final pages remain confidential under a signed NDA.",
         steps: [
           {
-            title: "Multi-Role Workflow Mapping",
-            detail: "Structured distinct flows for organizers, co-hosts, sponsors, judges, and teams."
+            title: "Custom Illustration & Visual Language",
+            detail: "Created consistent chapter-opening, transition, and supporting illustrations matched to approved brand palettes across 3 Marathi guides."
           },
           {
-            title: "Live Leaderboard Scoring",
-            detail: "Built rapid score entry feeding real-time rankings without manual tallying."
+            title: "Bilingual Layout & Pre-Press QA",
+            detail: "Formatted Marathi and English typography, synchronized tables of contents and page numbers, and exported print-ready CMYK PDFs across 2–3 review cycles."
           }
         ],
         testCases: [
           {
-            code: "TC-01",
-            area: "Score Tie & Ranking Sync",
-            scenario: "Multiple judges submitting scores concurrently for competing teams",
-            expected: "Leaderboard aggregates totals accurately without overwriting entries.",
+            code: "QA-01",
+            area: "Marathi & English Typography Sync",
+            scenario: "Integrating updated chapters, headings, and page numbers across Grades 6–10",
+            expected: "Zero clipped glyphs, consistent grid spacing, and exact TOC-to-page alignment.",
+            status: "PASS"
+          },
+          {
+            code: "QA-02",
+            area: "CMYK Print-Ready Export Check",
+            scenario: "Preparing final production PDFs and individual PNG illustration assets",
+            expected: "All 8 guides pass color-mode, margin, and visual consistency checks before sign-off.",
             status: "PASS"
           }
         ],
-        proofTitle: "Platform Modules",
+        proofTitle: "NDA Scope Summary",
         proofItems: [
           {
-            label: "Organizer & Leaderboard Hub",
-            caption: "Unifies participant records, sponsor tracking, and live judge scoring.",
-            badge: "Live Platform",
-            image: "assets/characters/char-walking.png"
+            label: "Protected Under Signed NDA",
+            caption: "Per Confidentiality & IP terms, client identity, internal partners, and book pages are withheld; only process & QA scope is shown.",
+            badge: "NDA Compliant",
+            image: "assets/characters/char-reading.webp"
           }
         ]
       },
       howItHelps: [
-        "Saves organizing teams hours of manual score tallying and spreadsheet errors.",
-        "Keeps participants engaged with transparent, real-time competition standings."
+        "Delivered 8 consistent, print-ready educational guides across Grades 6–10 within tight revision windows.",
+        "Demonstrates structured pre-press QA, bilingual formatting accuracy, and strict respect for client IP & NDA boundaries."
       ]
     }
   ],
@@ -748,10 +755,10 @@ window.PORTFOLIO_DATA = {
       year: "2025–26",
       emoji: "🎩",
       badge: "SH-V3",
-      character: "assets/characters/char-laptop.png",
+      character: "assets/characters/char-laptop.webp",
       title: "ShareHat (sharehat.in) · 100+ Users",
       caption: "Built & QA-tested across 3 versions (ClipBoard → ShareHat → sharehat.in), fixing 24+ bugs and cutting pairing to 1 click.",
-      image: "images/proof/sharehat-hero.png",
+      image: "images/proof/sharehat-hero.webp",
       accent: "var(--purple)"
     },
     {
@@ -761,10 +768,10 @@ window.PORTFOLIO_DATA = {
       year: "2025",
       emoji: "🎪",
       badge: "150+ PAX",
-      character: "assets/characters/char-walking.png",
+      character: "assets/characters/char-walking.webp",
       title: "Directing BIZNOVA Fest",
       caption: "Led a 20-member team, signed MoU with StockGro, and launched Stock Market Simulation & B-Plan competitions.",
-      image: "biznovaevent.png",
+      image: "biznovaevent.webp",
       accent: "var(--green)"
     },
     {
@@ -774,10 +781,10 @@ window.PORTFOLIO_DATA = {
       year: "2025",
       emoji: "🏆",
       badge: "RANK #1",
-      character: "assets/characters/char-showing.png",
+      character: "assets/characters/char-showing.webp",
       title: "Student of the Year",
       caption: "Ranked 1st across BBA, BCA & MCA at Saraswati College after a three-stage selection process.",
-      image: "studentoftheyear.jpeg",
+      image: "studentoftheyear.webp",
       accent: "var(--blue)"
     },
     {
@@ -787,10 +794,10 @@ window.PORTFOLIO_DATA = {
       year: "2024",
       emoji: "💡",
       badge: "₹52K · ₹0 CAC",
-      character: "assets/characters/char-coffee.png",
+      character: "assets/characters/char-coffee.webp",
       title: "IIT Bombay — Illuminate",
       caption: "Team Lead: drove 81 paid registrations and raised ₹52,000 with zero marketing spend.",
-      image: "illuminate.png",
+      image: "illuminate.webp",
       accent: "var(--orange)"
     },
     {
@@ -800,10 +807,10 @@ window.PORTFOLIO_DATA = {
       year: "2023",
       emoji: "🥇",
       badge: "1ST / 34",
-      character: "assets/characters/char-showing.png",
+      character: "assets/characters/char-showing.webp",
       title: "NextgenExpo — 1st Place",
       caption: "Won 1st place among 34 competing teams at the national-level business plan competition.",
-      image: "nextgenexpo.png",
+      image: "nextgenexpo.webp",
       accent: "var(--teal)"
     },
     {

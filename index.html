@@ -10,12 +10,12 @@
 .sf-top{display:inline-block; padding:14px 0; margin:-14px 0}
 body{margin:0} img{max-width:100%} [hidden]{display:none!important}</style>
 
-<meta name="description" content="Vedant Pande — Product Associate, QA Tester & Builder. ShareHat (100+ users, 24+ bugs fixed), Vikram Solar CRM, HOM CLICKERX & Kohost.">
+<meta name="description" content="Vedant Pande — Product Associate, QA Tester & Builder. ShareHat (100+ users, 24+ bugs fixed), Vikram Solar CRM, HOM CLICKERX & Grades 6–10 Curriculum Guides (NDA).">
 <link rel="canonical" href="https://vedant.e204.store/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vedant Pande">
 <meta property="og:title" content="Vedant Pande, unboxed">
-<meta property="og:description" content="Vedant Pande — Product Associate, QA Tester & Builder. ShareHat (100+ users, 24+ bugs fixed), Vikram Solar CRM, HOM CLICKERX & Kohost.">
+<meta property="og:description" content="Vedant Pande — Product Associate, QA Tester & Builder. ShareHat (100+ users, 24+ bugs fixed), Vikram Solar CRM, HOM CLICKERX & Grades 6–10 Curriculum Guides (NDA).">
 <meta property="og:url" content="https://vedant.e204.store/">
 <meta property="og:image" content="https://vedant.e204.store/images/proof/sharehat-hero.png">
 <meta property="og:image:width" content="1200">
@@ -686,19 +686,15 @@ html[data-cta="work"] #openBtn{order:2; background:var(--card)} html[data-cta="w
       <a href="#till" data-nav="career">Career</a>
       <a href="#inside" data-nav="about">About me</a>
     </nav>
-    <button class="hn-btn" type="button" id="semiBtn" aria-label="Zyro settings" aria-expanded="false" aria-controls="semiPop"><canvas id="semiIcon" width="56" height="56" aria-hidden="true"></canvas><span class="t">Zyro</span> ▾</button>
+    <button class="hn-btn" type="button" id="semiBtn" aria-label="Choose your avatar" aria-expanded="false" aria-controls="semiPop"><img id="semiIcon" alt="" aria-hidden="true"><span class="t">Zyro</span> ▾</button>
     <a class="hn-btn hn-hi plain" href="#siteFooter">Say hi</a>
     <button class="hn-btn hn-menu plain" type="button" id="menuBtn" aria-expanded="false" aria-controls="menuSheet">Menu</button>
     <button class="hn-btn hn-fb plain" type="button" id="fbOpen" title="Leave feedback on this page">Feedback <b id="fbCount">0</b></button>
   </div>
-  <div class="hn-pop" id="semiPop" hidden="" role="dialog" aria-label="Choose your Zyro">
-    <div class="hn-pop-head"><canvas id="semiPreview" width="168" height="168" aria-hidden="true"></canvas><div><b>Pick your Zyro</b><p>It came in the box. It has opinions. Every version is called Zyro.</p></div></div>
+  <div class="hn-pop" id="semiPop" hidden="" role="dialog" aria-label="Choose your avatar">
+    <div class="hn-pop-head"><img id="semiPreview" alt="" aria-hidden="true"><div><b>Choose your avatar</b><p>Pick your character. It walks with you across the site.</p></div></div>
     <div class="hn-switch">Zyro follows me <button type="button" id="semiOn" aria-pressed="true" aria-label="Zyro on"></button></div>
-    <div><span class="hn-lbl">Shape</span><div class="hn-seg" id="sShape"><button type="button" data-v="round" aria-pressed="true">Round</button><button type="button" data-v="clover" aria-pressed="false">Clover</button><button type="button" data-v="flower" aria-pressed="false">Flower</button><button type="button" data-v="square" aria-pressed="false">Square</button></div></div>
-    <div><span class="hn-lbl">Material</span><div class="hn-seg" id="sMat"><button type="button" data-v="fabric" aria-pressed="false">Fabric</button><button type="button" data-v="glass" aria-pressed="true">Glass</button><button type="button" data-v="glow" aria-pressed="false">Glow</button><button type="button" data-v="plastic" aria-pressed="false">Plastic</button></div></div>
-    <div><span class="hn-lbl">Colour</span><div class="hn-seg" id="sCol"><button type="button" data-v="#F2B533" aria-pressed="false"><i style="background:#F2B533"></i>Haldi</button><button type="button" data-v="#F28A2E" aria-pressed="false"><i style="background:#F28A2E"></i>Kesar</button><button type="button" data-v="#E4573D" aria-pressed="false"><i style="background:#E4573D"></i>Gulmohar</button><button type="button" data-v="#7E8F3C" aria-pressed="false"><i style="background:#7E8F3C"></i>Mehendi</button><button type="button" data-v="#3F86D1" aria-pressed="true"><i style="background:#3F86D1"></i>Jaipur blue</button><button type="button" data-v="#6B3F7C" aria-pressed="false"><i style="background:#6B3F7C"></i>Jamun</button><button type="button" data-v="#A8743E" aria-pressed="false"><i style="background:#A8743E"></i>Chai</button></div></div>
-    <div><span class="hn-lbl">Mood</span><div class="hn-seg" id="sState"><button type="button" data-v="idle" aria-pressed="true">Idle</button><button type="button" data-v="working" aria-pressed="false">Working (specs on)</button><button type="button" data-v="sleeping" aria-pressed="false">Sleeping</button></div></div>
-    <div class="hn-seg"><button type="button" id="semiRandom">Surprise me</button></div>
+    <div><span class="hn-lbl">Avatars</span><div id="sAvatar"></div></div>
   </div>
   <nav class="hn-sheet" id="menuSheet" hidden="" aria-label="Site menu">
     <a href="#top">Home <span>THE BOX</span></a>
@@ -711,7 +707,7 @@ html[data-cta="work"] #openBtn{order:2; background:var(--card)} html[data-cta="w
     <a class="sm" href="project.html?id=sharehat">ShareHat <span>CASE 01</span></a>
     <a class="sm" href="project.html?id=solar-cleaning-crm">Vikram Solar CRM <span>CASE 02</span></a>
     <a class="sm" href="project.html?id=hom-clickerx">HOM CLICKERX <span>CASE 03</span></a>
-    <a class="sm" href="project.html?id=kohost">Kohost <span>CASE 04</span></a>
+    <a class="sm" href="project.html?id=edu-guides-nda">Grades 6–10 Guides <span>CASE 04</span></a>
   </nav>
 </header>
 <div class="band" aria-hidden="true"><div><span>Finds edge cases ✦ Builds real tools ✦ Tests &amp; ships ✦ Handle with curiosity ✦ Contents: 4 case files ✦ Tested with 100+ users ✦</span><span>Finds edge cases ✦ Builds real tools ✦ Tests &amp; ships ✦ Handle with curiosity ✦ Contents: 4 case files ✦ Tested with 100+ users ✦</span></div></div>
@@ -723,7 +719,7 @@ html[data-cta="work"] #openBtn{order:2; background:var(--card)} html[data-cta="w
   <div class="ub-copy">
     <div class="lbl">Product Associate &amp; QA Tester · India</div>
     <h1 id="heroH1">Vedant Pande, <mark>unboxed.</mark></h1>
-    <p class="sub" id="heroSub">I find the edge cases, test the flows and ship working products. Built ShareHat (100+ users), Vikram Solar CRM, HOM CLICKERX &amp; Kohost.</p>
+    <p class="sub" id="heroSub">I find the edge cases, test the flows and ship working products. Built ShareHat (100+ users), Vikram Solar CRM, HOM CLICKERX &amp; Grades 6–10 Guides (NDA).</p>
     <div class="cta"><button class="btn" type="button" id="openBtn">Open the box</button><a class="btn pri" href="#files" id="workBtn">Skip to the work ↓</a></div>
     <a class="quick-link" href="quick.html">In a hurry? Read the 60-second version →</a>
   </div>
@@ -922,6 +918,9 @@ html.at-foot .dock{opacity:0; translate:0 24px; pointer-events:none}
 .dk-face .dk-sh{position:absolute;inset:0;pointer-events:none;background:#1a1208;opacity:0;z-index:6}
 .dk-face.dk-R::before{content:"";position:absolute;left:0;top:0;bottom:0;width:9%;background:linear-gradient(90deg,rgba(0,0,0,.22),transparent);z-index:5;pointer-events:none}
 .dk-face.dk-L::before{content:"";position:absolute;right:0;top:0;bottom:0;width:9%;background:linear-gradient(270deg,rgba(0,0,0,.22),transparent);z-index:5;pointer-events:none}
+.dk-face.dk-R,.dk-pbase{border-radius:0 14px 14px 0}
+.dk-face.dk-L{border-radius:14px 0 0 14px}
+.dk-pbase{overflow:hidden}
 .dk-face.dk-cover{background:linear-gradient(135deg,#ec5a3d,#d2402a);border-radius:2px 14px 14px 2px;box-shadow:inset 8px 0 0 rgba(0,0,0,.18),inset -2px 0 0 rgba(255,255,255,.2);cursor:pointer}
 .dk-face.dk-cover::before{display:none}
 .dk-face.dk-blank{background:#d8cdb6}
@@ -1040,7 +1039,7 @@ html[data-dock="off"] #inside .dk-ctl{bottom:14px}html[data-dock="off"] #inside 
 
   <button class="dk-o dk-star" data-go="8" aria-label="Open: ShareHat P2P"><svg viewBox="0 0 120 70" fill="none" stroke="#fbf7ee" stroke-width="1.6" stroke-linecap="round"><path d="M10 54 L34 26 L60 38 L88 12 L110 30"></path><g fill="#0B1020"><circle cx="10" cy="54" r="4"></circle><circle cx="34" cy="26" r="4"></circle><circle cx="60" cy="38" r="4"></circle><circle cx="88" cy="12" r="5" fill="#ffd23f" stroke="#ffd23f"></circle><circle cx="110" cy="30" r="4"></circle></g></svg><b>ShareHat</b><small>1-click P2P · 100+ users</small><span class="dk-tag">flagship build</span></button>
 
-  <button class="dk-o dk-polar" data-go="4" aria-label="Open: awards & wins"><span class="dk-tape"></span><img src="studentoftheyear.jpeg" alt="Student of the Year #1 award"><b>Student of the Year #1</b><span class="dk-tag">milestones</span></button>
+  <button class="dk-o dk-polar" data-go="4" aria-label="Open: awards & wins"><span class="dk-tape"></span><img src="studentoftheyear.webp" alt="Student of the Year #1 award"><b>Student of the Year #1</b><span class="dk-tag">milestones</span></button>
 
   <button class="dk-o dk-receipt" data-go="6" aria-label="Open: side quests"><h4>SIDE QUESTS</h4>
    <div><span>WebRTC drops</span><span>×24</span></div><div><span>Excel formulas</span><span>×6</span></div><div><span>3D print fits</span><span>×30</span></div><hr><div><b>TOTAL</b><b>worth it</b></div><span class="dk-tag">side quests</span></button>
@@ -1083,18 +1082,18 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---- page content ---- */
 const COV=[
-  ['Student of the Year','Rank #1 · BBA/BCA/MCA','#1f5f8b','#fff','studentoftheyear.jpeg'],
-  ['BIZNOVA Fest','20-Team · StockGro MoU','#1E8A4C','#fff','biznovaevent.png'],
-  ['IITB Illuminate','₹52K · 81 Registrations','#E5472B','#fff','illuminate.png'],
-  ['NextgenExpo','1st Place / 34 Teams','#c9a227','#16130f','nextgenexpo.png'],
-  ['ShareHat V3','100+ Users · 24+ Fixes','#29445B','#fff','images/proof/sharehat-hero.png']
+  ['Student of the Year','Rank #1 · BBA/BCA/MCA','#1f5f8b','#fff','studentoftheyear.webp'],
+  ['BIZNOVA Fest','20-Team · StockGro MoU','#1E8A4C','#fff','biznovaevent.webp'],
+  ['IITB Illuminate','₹52K · 81 Registrations','#E5472B','#fff','illuminate.webp'],
+  ['NextgenExpo','1st Place / 34 Teams','#c9a227','#16130f','nextgenexpo.webp'],
+  ['ShareHat V3','100+ Users · 24+ Fixes','#29445B','#fff','images/proof/sharehat-hero.webp']
 ];
 const cover=c=>`<div class="dk-kc"><div class="dk-cov dk-real" style="--cb:${c[2]};--cc:${c[3]}"><img src="${c[4]}" alt="${c[0]}"></div><em>${c[0]}</em></div>`;
 const D=()=>'';
 const PG=[
 `<div class="dk-pc"><div class="dk-k">hello</div><h3>Hi, I'm<br>Vedant.</h3><p class="dk-sub">Product Associate &amp; QA Tester by day, edge-case hunter by habit.</p>
  <ul class="dk-tags"><li>qa tester</li><li>p2p builder</li><li>excel architect</li><li>research author</li><li>e-cell founder</li><li>chai drinker</li></ul>
- <img class="dk-stk" src="assets/characters/char-showing.png" alt="" style="width:28%;right:6%;bottom:6%;transform:rotate(-4deg)"><span class="dk-pn">1</span></div>`,
+ <img class="dk-stk" src="assets/characters/char-showing.webp" alt="" style="width:28%;right:6%;bottom:6%;transform:rotate(-4deg)"><span class="dk-pn">1</span></div>`,
 `<div class="dk-pc"><div class="dk-photo"><span class="dk-tape"></span><img src="assets/vedantphoto.jpg" alt="Vedant Pande portrait"><b>me, ready to audit</b></div>
  <p style="margin-top:6cqw">Product builder &amp; QA tester behind ShareHat (100+ users, 24+ bugs fixed), Vikram Solar CRM (100% equipment cost recovered), HOM CLICKERX (6-sheet Excel ROI), and Saraswati College's Student of the Year (#1).</p>
  <span class="dk-pn">2</span></div>`,
@@ -1113,32 +1112,32 @@ const PG=[
  <div class="dk-kb2"><div><div class="dk-mini"><i style="background:#b8523b"></i><i style="background:#27323f"></i><i style="background:#d9c9a3"></i></div><div class="dk-t">Events Led<small>30+ campus workshops</small></div></div><div><div class="dk-mini"><i style="background:#1f5f8b"></i><i style="background:#c9a227"></i><i style="background:#8a3a2b"></i></div><div class="dk-t">NEC Ranking<small>Top 20 (2023) · Top 50 (2024)</small></div></div></div>
  <span class="dk-pn">5</span></div>`,
 `<div class="dk-pc"><div class="dk-k">qa &amp; product toolkit</div><ul class="dk-shelf"><li><b>Chrome DevTools &amp; Network QA</b><em>Packet loss, Safari viewport &amp; TURN</em></li><li><b>Jira, Bug Logs &amp; Test Cases</b><em>Reproduction steps &amp; regression checks</em></li><li><b>6-Sheet Excel Costing Engines</b><em>INDEX/MATCH &amp; margin audits</em></li><li><b>Figma, WhatsApp &amp; UPI QR Flows</b><em>Low-friction local SMB UX</em></li></ul>
- <div class="dk-photo" style="width:44%;margin:5cqw 0 0 auto"><span class="dk-tape"></span><img src="images/proof/solar-overview.png" alt="Vikram Solar CRM dashboard" style="aspect-ratio:3/2"><b style="font-size:4.4cqw">solar.e204.store</b></div>
+ <div class="dk-photo" style="width:44%;margin:5cqw 0 0 auto"><span class="dk-tape"></span><img src="images/proof/solar-overview.webp" alt="Vikram Solar CRM dashboard" style="aspect-ratio:3/2"><b style="font-size:4.4cqw">solar.e204.store</b></div>
  <span class="dk-pn">6</span></div>`,
 `<div class="dk-pc"><div class="dk-k">side quests</div><h3>Things I do instead of resting</h3>
  <ul class="dk-quests"><li>Breaking WebRTC on flaky Wi-Fi</li><li>Auditing my own Excel formulas</li><li>3D-printing clicker keychains</li><li><span>Directing BIZNOVA<small>StockGro MoU, 150+ participants</small></span></li><li>Chai</li></ul>
  <span class="dk-pn">7</span></div>`,
 `<div class="dk-pc"><div class="dk-k">character sticker sheet</div>
- <img class="dk-stk" src="assets/characters/char-showing.png" alt="Character pointing" style="width:36%;left:8%;top:14%;transform:rotate(-6deg)">
- <img class="dk-stk" src="assets/characters/char-laptop.png" alt="Character with laptop" style="width:38%;right:6%;top:12%;transform:rotate(5deg)">
- <img class="dk-stk" src="assets/characters/char-reading.png" alt="Character reading" style="width:38%;left:14%;top:46%;transform:rotate(-3deg)">
- <img class="dk-stk" src="assets/characters/char-coffee.png" alt="Character with coffee" style="width:34%;right:8%;top:48%;transform:rotate(7deg)">
- <img class="dk-stk" src="assets/characters/char-seating.png" alt="Character relaxing" style="width:26%;left:10%;bottom:8%;transform:rotate(-8deg)">
- <img class="dk-stk" src="assets/characters/char-walking.png" alt="Character walking" style="width:26%;left:44%;bottom:8%;transform:rotate(6deg)">
+ <img class="dk-stk" src="assets/characters/char-showing.webp" alt="Character pointing" style="width:36%;left:8%;top:14%;transform:rotate(-6deg)">
+ <img class="dk-stk" src="assets/characters/char-laptop.webp" alt="Character with laptop" style="width:38%;right:6%;top:12%;transform:rotate(5deg)">
+ <img class="dk-stk" src="assets/characters/char-reading.webp" alt="Character reading" style="width:38%;left:14%;top:46%;transform:rotate(-3deg)">
+ <img class="dk-stk" src="assets/characters/char-coffee.webp" alt="Character with coffee" style="width:34%;right:8%;top:48%;transform:rotate(7deg)">
+ <img class="dk-stk" src="assets/characters/char-seating.webp" alt="Character relaxing" style="width:26%;left:10%;bottom:8%;transform:rotate(-8deg)">
+ <img class="dk-stk" src="assets/characters/char-walking.webp" alt="Character walking" style="width:26%;left:44%;bottom:8%;transform:rotate(6deg)">
  <span class="dk-pn">8</span></div>`,
 `<div class="dk-pc"><div class="dk-k">why sharehat?</div><h3 style="color:#27406b;font-size:8.5cqw;max-width:64cqw">Zero logins.<br>Zero cloud clutter.</h3>
  <p>"After a Trojan scare from a random download, I stopped logging into accounts on shared laptops and built ShareHat around a 'hats off' promise: connect by QR or 6-character code, send safely, store nothing."</p>
  <p>Observed 100+ real users across V1 → V3 to kill silent exit data loss, restart-happy QR scanners, and weak Wi-Fi drops.</p>
  <span class="dk-pn">9</span></div>`,
 `<div class="dk-pc"><div class="dk-skyc"><span class="dk-k" style="color:#9fb2d6">live verification · try it</span>
- <div class="dk-fm"><i>ShareHat</i><i>Solar CRM</i><i>HOM Excel</i><i>Kohost</i></div></div>
+ <div class="dk-fm"><i>ShareHat</i><i>Solar CRM</i><i>HOM Excel</i><i>Guides (NDA)</i></div></div>
  <p class="dk-sm">Want the full bug tables, PDF slide decks (12-slide ShareHat, 11-slide Vikram Solar, 7-slide HOM), or live links?</p>
  <div style="display:flex;gap:2.4cqw;flex-wrap:wrap"><a class="dk-btn" href="https://sharehat.in" target="_blank" rel="noopener">Open sharehat.in ↗</a><a class="dk-btn dk-ghost" href="projects.html">All Case Files ↗</a></div>
  <span class="dk-pn" style="right:8cqw">10</span></div>`
 ];
 const COVER=`<div class="dk-cvr"><div class="dk-band"></div><div class="dk-ttl">about vedant,<br>mostly<small>qa · builds · wins</small></div>
- <img class="dk-stk" src="assets/characters/char-laptop.png" alt="" style="width:42%;left:12%;top:42%;transform:rotate(-6deg)">
- <img class="dk-stk" src="assets/characters/char-coffee.png" alt="" style="width:30%;right:10%;top:50%;transform:rotate(8deg)"></div>`;
+ <img class="dk-stk" src="assets/characters/char-laptop.webp" alt="" style="width:42%;left:12%;top:42%;transform:rotate(-6deg)">
+ <img class="dk-stk" src="assets/characters/char-coffee.webp" alt="" style="width:30%;right:10%;top:50%;transform:rotate(8deg)"></div>`;
 
 /* ---- book construction ---- */
 const sheets=$('#sheets'),S=10;
@@ -1286,10 +1285,10 @@ addEventListener('scroll',kick,{passive:true});kick();
 <button class="dz-btn" type="button" id="dzOpen" aria-expanded="false" aria-controls="dz">Decisions <b id="dzCount" title="Picks that differ from my recommendation">6/14</b></button>
 <aside class="dz" id="dz" hidden="" role="dialog" aria-modal="true" aria-label="Decisions">
   <header><b>Small decisions</b><p>Each switch changes the page live. <i style="font-style:normal; background:var(--yellow); padding:0 4px; border-radius:4px; font:500 10px var(--mono)">REC</i> marks my recommendation. Copy your picks and paste them into Claude Code with the build prompt.</p></header>
-  <div class="list" id="dzList"><p class="grp">Hero</p><fieldset><legend>Headline above the box<small>What a hiring manager reads first.</small></legend><div class="opts"><label><input type="radio" name="dz-hero" value="box">What's in my box? <i>REC</i></label><label><input type="radio" name="dz-hero" value="ship">I design it, build it and ship it.</label><label><input type="radio" name="dz-hero" value="unboxed" checked="">Vedant Pande, unboxed.</label></div></fieldset><fieldset><legend>Case cards<small>Printed cards, from your basket reference.</small></legend><div class="opts"><label><input type="radio" name="dz-deck" value="flash">Printed cards, white die-cut edge <i>REC</i></label><label><input type="radio" name="dz-deck" value="stamps" checked="">Giant postage stamps</label></div></fieldset><fieldset><legend>The "Four case files" section below<small>The box now does this job.</small></legend><div class="opts"><label><input type="radio" name="dz-files" value="keep">Keep it</label><label><input type="radio" name="dz-files" value="hide" checked="">Remove it <i>REC</i></label></div></fieldset><fieldset><legend>"UNBOXING VEDANT…" arc<small>Competes with the headline.</small></legend><div class="opts"><label><input type="radio" name="dz-arc" value="on">Keep</label><label><input type="radio" name="dz-arc" value="off" checked="">Remove <i>REC</i></label></div></fieldset><p class="grp">Page</p><fieldset><legend>Blue marquee under the nav<small>Moving text that repeats the headline.</small></legend><div class="opts"><label><input type="radio" name="dz-band" value="on">Keep</label><label><input type="radio" name="dz-band" value="off" checked="">Remove <i>REC</i></label></div></fieldset><fieldset><legend>Back button (‹) in the nav<small>Steps back a section. Users expect it to go back a page.</small></legend><div class="opts"><label><input type="radio" name="dz-back" value="on" checked="">Keep</label><label><input type="radio" name="dz-back" value="off">Remove <i>REC</i></label></div></fieldset><fieldset><legend>Section dock at the bottom<small>Covers content and duplicates the nav.</small></legend><div class="opts"><label><input type="radio" name="dz-dock" value="on" checked="">Keep</label><label><input type="radio" name="dz-dock" value="off">Remove <i>REC</i></label></div></fieldset><fieldset><legend>Background<small>Grid paper adds a fifth texture.</small></legend><div class="opts"><label><input type="radio" name="dz-bg" value="grid" checked="">Grid paper</label><label><input type="radio" name="dz-bg" value="plain">Plain paper <i>REC</i></label></div></fieldset><fieldset><legend>Shadows<small>Now one size everywhere.</small></legend><div class="opts"><label><input type="radio" name="dz-shadow" value="hard" checked="">Hard 4px offset <i>REC</i></label><label><input type="radio" name="dz-shadow" value="soft">Soft drop</label></div></fieldset><p class="grp">Work</p><fieldset><legend>Case file titles<small>Typewriter is charming and hard to scan.</small></legend><div class="opts"><label><input type="radio" name="dz-casefont" value="type" checked="">Typewriter</label><label><input type="radio" name="dz-casefont" value="sans">Bricolage, bold <i>REC</i></label></div></fieldset><fieldset><legend>HOM CLICKERX and Kohost<small>An "open" stamp reads as "click me".</small></legend><div class="opts"><label><input type="radio" name="dz-unfinished" value="open">Open files</label><label><input type="radio" name="dz-unfinished" value="soon" checked="">Muted, "in the works" <i>REC</i></label><label><input type="radio" name="dz-unfinished" value="hide">Hide until written</label></div></fieldset><fieldset><legend>Clicking a packing-slip row<small>Right now it opens one line of text.</small></legend><div class="opts"><label><input type="radio" name="dz-slip" value="expand">Expand the row</label><label><input type="radio" name="dz-slip" value="jump" checked="">Open that case file <i>REC</i></label></div></fieldset><p class="grp">Career</p><fieldset><legend>Left of the receipt<small>Was empty.</small></legend><div class="opts"><label><input type="radio" name="dz-receipt" value="proof" checked="">Four proof numbers <i>REC</i></label><label><input type="radio" name="dz-receipt" value="empty">Leave empty</label></div></fieldset><p class="grp">About</p><fieldset><legend>Sticker style<small>From your references.</small></legend><div class="opts"><label><input type="radio" name="dz-stickers" value="poster" checked="">Indian poster stamps <i>REC</i></label><label><input type="radio" name="dz-stickers" value="riso">Riso breakfast (blue, red, yellow, green)</label></div></fieldset></div>
+  <div class="list" id="dzList"><p class="grp">Hero</p><fieldset><legend>Headline above the box<small>What a hiring manager reads first.</small></legend><div class="opts"><label><input type="radio" name="dz-hero" value="box">What's in my box? <i>REC</i></label><label><input type="radio" name="dz-hero" value="ship">I design it, build it and ship it.</label><label><input type="radio" name="dz-hero" value="unboxed" checked="">Vedant Pande, unboxed.</label></div></fieldset><fieldset><legend>Case cards<small>Printed cards, from your basket reference.</small></legend><div class="opts"><label><input type="radio" name="dz-deck" value="flash">Printed cards, white die-cut edge <i>REC</i></label><label><input type="radio" name="dz-deck" value="stamps" checked="">Giant postage stamps</label></div></fieldset><fieldset><legend>The "Four case files" section below<small>The box now does this job.</small></legend><div class="opts"><label><input type="radio" name="dz-files" value="keep">Keep it</label><label><input type="radio" name="dz-files" value="hide" checked="">Remove it <i>REC</i></label></div></fieldset><fieldset><legend>"UNBOXING VEDANT…" arc<small>Competes with the headline.</small></legend><div class="opts"><label><input type="radio" name="dz-arc" value="on">Keep</label><label><input type="radio" name="dz-arc" value="off" checked="">Remove <i>REC</i></label></div></fieldset><p class="grp">Page</p><fieldset><legend>Blue marquee under the nav<small>Moving text that repeats the headline.</small></legend><div class="opts"><label><input type="radio" name="dz-band" value="on">Keep</label><label><input type="radio" name="dz-band" value="off" checked="">Remove <i>REC</i></label></div></fieldset><fieldset><legend>Back button (‹) in the nav<small>Steps back a section. Users expect it to go back a page.</small></legend><div class="opts"><label><input type="radio" name="dz-back" value="on" checked="">Keep</label><label><input type="radio" name="dz-back" value="off">Remove <i>REC</i></label></div></fieldset><fieldset><legend>Section dock at the bottom<small>Covers content and duplicates the nav.</small></legend><div class="opts"><label><input type="radio" name="dz-dock" value="on" checked="">Keep</label><label><input type="radio" name="dz-dock" value="off">Remove <i>REC</i></label></div></fieldset><fieldset><legend>Background<small>Grid paper adds a fifth texture.</small></legend><div class="opts"><label><input type="radio" name="dz-bg" value="grid" checked="">Grid paper</label><label><input type="radio" name="dz-bg" value="plain">Plain paper <i>REC</i></label></div></fieldset><fieldset><legend>Shadows<small>Now one size everywhere.</small></legend><div class="opts"><label><input type="radio" name="dz-shadow" value="hard" checked="">Hard 4px offset <i>REC</i></label><label><input type="radio" name="dz-shadow" value="soft">Soft drop</label></div></fieldset><p class="grp">Work</p><fieldset><legend>Case file titles<small>Typewriter is charming and hard to scan.</small></legend><div class="opts"><label><input type="radio" name="dz-casefont" value="type" checked="">Typewriter</label><label><input type="radio" name="dz-casefont" value="sans">Bricolage, bold <i>REC</i></label></div></fieldset><fieldset><legend>HOM CLICKERX and NDA Guides<small>An "open" stamp reads as "click me".</small></legend><div class="opts"><label><input type="radio" name="dz-unfinished" value="open">Open files</label><label><input type="radio" name="dz-unfinished" value="soon" checked="">Muted, "in the works" <i>REC</i></label><label><input type="radio" name="dz-unfinished" value="hide">Hide until written</label></div></fieldset><fieldset><legend>Clicking a packing-slip row<small>Right now it opens one line of text.</small></legend><div class="opts"><label><input type="radio" name="dz-slip" value="expand">Expand the row</label><label><input type="radio" name="dz-slip" value="jump" checked="">Open that case file <i>REC</i></label></div></fieldset><p class="grp">Career</p><fieldset><legend>Left of the receipt<small>Was empty.</small></legend><div class="opts"><label><input type="radio" name="dz-receipt" value="proof" checked="">Four proof numbers <i>REC</i></label><label><input type="radio" name="dz-receipt" value="empty">Leave empty</label></div></fieldset><p class="grp">About</p><fieldset><legend>Sticker style<small>From your references.</small></legend><div class="opts"><label><input type="radio" name="dz-stickers" value="poster" checked="">Indian poster stamps <i>REC</i></label><label><input type="radio" name="dz-stickers" value="riso">Riso breakfast (blue, red, yellow, green)</label></div></fieldset></div>
   <footer><button type="button" class="pri" id="dzCopy">Copy my picks</button><button type="button" id="dzRec">Use all recommendations</button><button type="button" id="dzClose">Close</button></footer>
 </aside>
-<canvas id="semi" width="128" height="128" aria-hidden="true" style="transform: translate(1162px, 266.2px); visibility: visible;"></canvas>
+<div id="semi" aria-hidden="true"></div>
 <div id="semi-say" role="status" aria-live="polite" class="" style="translate: 1151px 595px;"><small>Zyro</small>It's dark in here. Scroll. Please.</div>
 
 <aside class="drawer" id="drawer" hidden="" role="dialog" aria-modal="true" aria-label="Your feedback">
@@ -1298,6 +1297,7 @@ addEventListener('scroll',kick,{passive:true});kick();
   <footer><button type="button" class="pri" id="fbCopy">Copy</button><button type="button" id="fbClear">Clear all</button></footer>
 </aside>
 
+<script src="zyro-avatar.js"></script>
 <script>
 (() => {
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1407,32 +1407,28 @@ class Buddy {
 }
 
 /* ================= Semi settings ================= */
-const COLOURS = [['Haldi','#F2B533'],['Kesar','#F28A2E'],['Gulmohar','#E4573D'],['Mehendi','#7E8F3C'],['Jaipur blue','#3F86D1'],['Jamun','#6B3F7C'],['Chai','#A8743E']];
-$('#sCol').innerHTML = COLOURS.map(([n,c]) => `<button type="button" data-v="${c}"><i style="background:${c}"></i>${n}</button>`).join('');
-const SHAPES = ['round','clover','flower','square'], MATS = ['fabric','glass','glow','plastic'];
-const cfg = Object.assign({shape:'flower', mat:'fabric', color:'#F28A2E', state:'idle', on:true}, store.get('semi', {}));
+const cfg = Object.assign({avatar:'01', on:true}, store.get('semi', {}));
+if (!/^(0[1-9]|1[0-2])$/.test(cfg.avatar || '')) cfg.avatar = '01';
 const companion = $('#semi'), bubble = $('#semi-say');
-let comp, icon, prev;
+const comp = ZyroAvatar.createCompanion(companion);
 function build(){
-  comp = new Buddy(companion, semiSprite(128, cfg.shape, cfg.mat, cfg.color)); comp.state = cfg.state;
-  icon = new Buddy($('#semiIcon'), semiSprite(56, cfg.shape, cfg.mat === 'fabric' ? 'plastic' : cfg.mat, cfg.color)); icon.state = cfg.state;
-  prev = new Buddy($('#semiPreview'), semiSprite(168, cfg.shape, cfg.mat, cfg.color)); prev.state = cfg.state;
-  for (const [id,key] of [['#sShape','shape'],['#sMat','mat'],['#sCol','color'],['#sState','state']]){ const g = $(id), b = $$('button', g).find(b => b.dataset.v === cfg[key]); if (b) press(g, b); }
+  const src = `assets/avatars/avatar-${cfg.avatar}.webp`;
+  $('#semiIcon').src = `assets/avatars/pfp/${cfg.avatar}.webp`;
+  $('#semiPreview').src = src;
+  comp.setAvatar(cfg.avatar);
+  ZyroAvatar.setActiveGrid($('#sAvatar'), cfg.avatar);
   $('#semiOn').setAttribute('aria-pressed', String(cfg.on));
-  companion.hidden = !cfg.on; if (!cfg.on) bubble.classList.remove('on');
+  companion.hidden = false; if (!cfg.on) bubble.classList.remove('on');
   store.set('semi', cfg);
 }
+ZyroAvatar.renderGrid($('#sAvatar'), cfg.avatar, id => {
+  cfg.avatar = id;
+  build();
+  comp.doHop(true);
+});
 build();
-const colourName = c => (COLOURS.find(x => x[1] === c) || ['that'])[0];
-for (const [id,key] of [['#sShape','shape'],['#sMat','mat'],['#sCol','color'],['#sState','state']]){
-  $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cfg[key] = b.dataset.v; build();
-    if (key==='state') say({idle:'just looking around.', working:'specs on. reading the case files properly this time.', sleeping:'back at 9:00. maybe 9:15.'}[cfg.state]);
-    if (key==='color') say(`${colourName(cfg.color)}. good choice. I'll pretend I picked it.`);
-    if (key==='shape') say(pick(['new shape. same me.', 'does this make me look rounder?', 'I was fine before. but sure.'])); });
-}
-$('#semiRandom').addEventListener('click', () => { cfg.shape = pick(SHAPES); cfg.mat = pick(MATS); cfg.color = pick(COLOURS)[1]; build(); comp.doHop(); say(`${colourName(cfg.color)} ${cfg.mat}. new look. same opinions.`); });
 let wasOff = false;
-$('#semiOn').addEventListener('click', () => { cfg.on = !cfg.on; if (!cfg.on) wasOff = true; build(); if (cfg.on && wasOff){ wasOff = false; react('back', true); } });
+$('#semiOn').addEventListener('click', () => { cfg.on = !cfg.on; if (!cfg.on) wasOff = true; build(); if (cfg.on){ comp.doHop(true); if (wasOff){ wasOff = false; react('back', true); } } });
 
 function toggle(btn, el, force){ const open = force ?? el.hidden; el.hidden = !open; btn.setAttribute('aria-expanded', String(open)); }
 $('#semiBtn').addEventListener('click', () => { toggle($('#menuBtn'), $('#menuSheet'), false); toggle($('#semiBtn'), $('#semiPop')); });
@@ -1479,17 +1475,17 @@ const IDLE = ['I\'ll stop there while this is still going well.', 'That sounded 
 
 /* ================= reactions ================= */
 const REACTS = [
-  {id:'skip', img:'assets/characters/char-showing.png', when:'You press Skip', line:'noted. straight to the bug logs.'},
-  {id:'soon', img:'assets/characters/char-reading.png', when:'You inspect a case file', line:'every test case is documented.'},
-  {id:'soon2', img:'assets/characters/char-coffee.png', when:'You inspect it twice', line:'thorough QA. respect.', mild:true},
-  {id:'read', img:'assets/characters/char-reading.png', when:'You flip the notebook', line:'reading the full story. respect.'},
-  {id:'satan', img:'assets/characters/char-laptop.png', when:'You hover "Email"', line:'he replies fast. especially about QA.'},
-  {id:'cat', img:'assets/characters/char-walking.png', when:'You hover LinkedIn', line:'always up for a product & QA chat.'},
-  {id:'ai', img:'assets/characters/char-laptop.png', when:'You open the ShareHat file', line:'no login, no storage — just WebRTC + QA.'},
-  {id:'rage', img:'assets/characters/char-coffee.png', when:'You click the same thing 4 times fast', line:'stress-testing the UI? classic QA move.'},
-  {id:'bread', img:'assets/characters/char-seating.png', when:'Third click on the packing slip', line:'four keys pressed. regression test passed.'},
-  {id:'back', img:'assets/characters/char-showing.png', when:'You turn Zyro off, then back on', line:'I\'m back. I won\'t apologise.'},
-  {id:'frog', img:'assets/characters/char-walking.png', when:'Unused bonus trigger', line:'still testing.', mild:true},
+  {id:'skip', img:'assets/characters/char-showing.webp', when:'You press Skip', line:'noted. straight to the bug logs.'},
+  {id:'soon', img:'assets/characters/char-reading.webp', when:'You inspect a case file', line:'every test case is documented.'},
+  {id:'soon2', img:'assets/characters/char-coffee.webp', when:'You inspect it twice', line:'thorough QA. respect.', mild:true},
+  {id:'read', img:'assets/characters/char-reading.webp', when:'You flip the notebook', line:'reading the full story. respect.'},
+  {id:'satan', img:'assets/characters/char-laptop.webp', when:'You hover "Email"', line:'he replies fast. especially about QA.'},
+  {id:'cat', img:'assets/characters/char-walking.webp', when:'You hover LinkedIn', line:'always up for a product & QA chat.'},
+  {id:'ai', img:'assets/characters/char-laptop.webp', when:'You open the ShareHat file', line:'no login, no storage — just WebRTC + QA.'},
+  {id:'rage', img:'assets/characters/char-coffee.webp', when:'You click the same thing 4 times fast', line:'stress-testing the UI? classic QA move.'},
+  {id:'bread', img:'assets/characters/char-seating.webp', when:'Third click on the packing slip', line:'four keys pressed. regression test passed.'},
+  {id:'back', img:'assets/characters/char-showing.webp', when:'You turn Zyro off, then back on', line:'I\'m back. I won\'t apologise.'},
+  {id:'frog', img:'assets/characters/char-walking.webp', when:'Unused bonus trigger', line:'still testing.', mild:true},
 ];
 $('#rgrid').innerHTML = REACTS.map(r => `<div class="re"><img src="${r.img}" alt="" loading="lazy"><div class="t"><span class="when">${r.when}</span><q>${r.line}</q>${r.risky ? '<span class="flag">Swear word in the picture</span>' : r.mild ? '<span class="flag">"wtf" in the picture</span>' : ''}<button type="button" data-try="${r.id}">Try it</button></div></div>`).join('');
 $('#rgrid').addEventListener('click', e => { const b = e.target.closest('[data-try]'); if (b) react(b.dataset.try, true); });
@@ -1515,7 +1511,7 @@ document.addEventListener('click', e => { const t = e.target.closest('button,a')
   clicks = clicks.filter(c => now - c.t < 1200 && c.el === t); clicks.push({t:now, el:t}); if (clicks.length >= 4){ clicks = []; react('rage', true); } });
 
 let mx = innerWidth*.8, my = innerHeight*.7, sx = mx, sy = my, lastMove = performance.now(), idleFired = false;
-const wake = () => { lastMove = performance.now(); idleFired = false; if (comp.state==='sleeping' && cfg.state !== 'sleeping') comp.state = cfg.state; };
+const wake = () => { lastMove = performance.now(); idleFired = false; if (comp.state==='sleeping') comp.state = 'idle'; };
 let moved = false;
 addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; mx = e.clientX; my = e.clientY; moved = true; wake(); }, {passive:true});
 addEventListener('pointerdown', wake, {passive:true});
@@ -1593,13 +1589,13 @@ const SVC = [
   ['b','Build','Working tools, not just decks.','ShareHat: built & QA-tested across V1–V3 for 100+ users, fixing 24+ real bugs.','project.html?id=sharehat','Read the ShareHat file'],
   ['r','Reproduce','Edge cases before users hit them.','Vikram Solar CRM: logged & fixed 14 of 18 real partner issues and recovered 100% equipment costs.','project.html?id=solar-cleaning-crm','Read Solar CRM file'],
   ['d','Decide','Calls backed by numbers.','HOM CLICKERX: 6-sheet Excel ROI proved 70% clicker margin vs 24% planters across 17 orders.','project.html?id=hom-clickerx','Read HOM file'],
-  ['s','Ship','Clean workflows that hold up live.','Kohost: unified live leaderboards, sponsor tracking & judge scoring across campus events.','project.html?id=kohost','Read Kohost file']
+  ['s','Ship','Print-ready guides delivered under NDA.','Grades 6–10 Guides: 8 bilingual (Marathi & English) print-ready workbooks illustrated, formatted & QA-checked under NDA.','project.html?id=edu-guides-nda','Read NDA summary']
 ];
-const PROOF_TAG = {b:'ShareHat', r:'Solar CRM', d:'HOM Excel', s:'Kohost'};
+const PROOF_TAG = {b:'ShareHat', r:'Solar CRM', d:'HOM Excel', s:'Guides (NDA)'};
 $('#slipRows').innerHTML = SVC.map(([k,n,d,p,href,a]) => `<div class="sline"><button class="srow" type="button" data-k="${k}" aria-expanded="false" aria-controls="pf-${k}"><span class="q">1 ×</span><span class="kc" aria-hidden="true"><span>${k.toUpperCase()}</span></span><span class="it"><b>${n}</b><span>${d}</span></span></button>${href ? `<a class="pf" href="${href}">SEE ${PROOF_TAG[k].toUpperCase()} →</a>` : ''}</div><div class="proof" id="pf-${k}"><div><p>${p} ${href ? `<a href="${href}">${a} →</a>` : '<span style="color:var(--ink3)">File still being written.</span>'}</p></div></div>`).join('');
 $$('.proof').forEach(p => p.inert = true);
 let presses = 0;
-const SLIP2CASE = {b:'sharehat', r:'solar', d:'hom', s:'kohost'};
+const SLIP2CASE = {b:'sharehat', r:'solar', d:'hom', s:'nda'};
 let keyAc = null;
 function keyClick(){
   try { if (localStorage.getItem('gacha:mute') === '1') return; } catch (e) {}
@@ -1636,18 +1632,18 @@ addEventListener('keydown', e => {
 
 /* ================= case files ================= */
 const CASES = [
-  {k:'sharehat', tab:'CASE NO. SH-V3', name:'Zero-login file transfer that held up', co:'sharehat.in', solved:true, r:'-2deg', img:'images/proof/sharehat-hero.png', cap:'Exhibit A: ShareHat V3 live pairing',
+  {k:'sharehat', tab:'CASE NO. SH-V3', name:'Zero-login file transfer that held up', co:'sharehat.in', solved:true, r:'-2deg', img:'images/proof/sharehat-hero.webp', cap:'Exhibit A: ShareHat V3 live pairing',
    rows:[['Suspect','Tab switches & dropped Wi-Fi killed transfers.'],['Witnesses','100+ real users across iOS, Android & desktop.'],['Method','30s watchdog, camera lock & in-app exit warning (24+ bugs fixed).'],['Verdict','4 → 1 clicks to connect · Live at sharehat.in.']], href:'project.html?id=sharehat',
    fyi:'After a Trojan scare on shared PCs, zero-login P2P meant keeping core sharing 100% free.'},
-  {k:'solar', tab:'CASE NO. CRM-02', name:'Local solar CRM without SaaS overhead', co:'Vikram Solar', solved:true, r:'2deg', img:'logovikram.png', cap:'Exhibit B: solar.e204.store identity',
+  {k:'solar', tab:'CASE NO. CRM-02', name:'Local solar CRM without SaaS overhead', co:'Vikram Solar', solved:true, r:'2deg', img:'logovikram.webp', cap:'Exhibit B: solar.e204.store identity',
    rows:[['Suspect','Missed 30-day washes & manual 50/50 loan splits.'],['Method','Right-sized internal CRM + exact-amount UPI QR & change log.'],['Verdict','14/18 logged bugs fixed · 100% equipment cost recovered.']], href:'project.html?id=solar-cleaning-crm',
    fyi:'Skipped paid SMS & customer logins; 1-tap WhatsApp deep links matched how partners actually work.'},
-  {k:'hom', tab:'CASE NO. HW-03', name:'Costs, clicks & 51% margin under audit', co:'HOM CLICKERX', solved:true, r:'-1deg', img:'images/proof/hom-cover.png', cap:'Exhibit C: House of Mesh 30-SKU system',
+  {k:'hom', tab:'CASE NO. HW-03', name:'Costs, clicks & 51% margin under audit', co:'HOM CLICKERX', solved:true, r:'-1deg', img:'images/proof/hom-cover.webp', cap:'Exhibit C: House of Mesh 30-SKU system',
    rows:[['Suspect','Chat order typos and hidden 3D-print filament/shipping losses.'],['Witnesses','17 live orders (19 items across 4 categories).'],['Method','36-link tap-to-order PDF + 6-sheet Excel costing/ROI engine.'],['Verdict','70% clicker margin vs 24% planters (51% blended margin).']], href:'project.html?id=hom-clickerx',
    fyi:'Self-auditing the live tracker uncovered 5 formula mismatches before scaling SKUs.'},
-  {k:'kohost', tab:'CASE NO. EVT-07', name:'One hub for student fest chaos', co:'Kohost', solved:true, r:'3deg', tile:'30+', tileBg:'#C9DCF2', cap:'Exhibit D: events orchestrated',
-   rows:[['Suspect','Disconnected score sheets, sponsor trackers & delay-prone tallies.'],['Method','Built multi-role flows & live leaderboard scoring from E-Cell bottlenecks.'],['Verdict','Faster real-time competition standings without spreadsheet collisions.']], href:'project.html?id=kohost',
-   fyi:'Rooted in leading a 21-member E-Cell team and directing BIZNOVA Fest (150+ participants).'}
+  {k:'nda', tab:'CASE NO. NDA-04', name:'8 print-ready curriculum guides (NDA)', co:'Education NGO', solved:true, r:'3deg', tile:'8×', tileBg:'#C9DCF2', cap:'Exhibit D: redacted under NDA',
+   rows:[['Suspect','Inconsistent Marathi/English formatting & print prep across multi-grade workbooks.'],['Method','Custom chapter illustrations, template alignment, pagination sync & 2–3 stakeholder QA rounds.'],['Verdict','8 CMYK print-ready guides (Grades 6–10) delivered — client & pages withheld under NDA.']], href:'project.html?id=edu-guides-nda', summary:true,
+   fyi:'Confidentiality & IP terms strictly respected: process & QA scope shared with zero proprietary content.'}
 ];
 $('#cabinet').innerHTML = CASES.map((c,i) => `<button class="case${c.solved ? '' : ' wip'}" type="button" data-case="${c.k}" style="--r:${c.r}" aria-controls="dossier"><span class="peek">${c.img ? `<img src="${c.img}" alt="">` : ''}</span><span class="fold" data-tab="${c.tab}"><span class="stamp ${c.solved ? 'solved' : 'open'}">${c.solved ? 'SOLVED' : 'OPEN'}</span><b>${c.name}</b><small>${c.co} · file 0${i+1}</small></span></button>`).join('');
 let seenSoon = 0;
@@ -1749,7 +1745,7 @@ const DECIDE = [
   ['Page', 'bg', 'Background', 'Grid paper adds a fifth texture.', [['grid','Grid paper'],['plain','Plain paper',1]]],
   ['Page', 'shadow', 'Shadows', 'Now one size everywhere.', [['hard','Hard 4px offset',1],['soft','Soft drop']]],
   ['Work', 'casefont', 'Case file titles', 'Typewriter is charming and hard to scan.', [['type','Typewriter'],['sans','Bricolage, bold',1]]],
-  ['Work', 'unfinished', 'HOM CLICKERX and Kohost', 'An "open" stamp reads as "click me".', [['open','Open files'],['soon','Muted, "in the works"',1],['hide','Hide until written']]],
+  ['Work', 'unfinished', 'HOM CLICKERX and NDA Guides', 'An "open" stamp reads as "click me".', [['open','Open files'],['soon','Muted, "in the works"',1],['hide','Hide until written']]],
   ['Work', 'slip', 'Clicking a packing-slip row', 'Right now it opens one line of text.', [['expand','Expand the row'],['jump','Open that case file',1]]],
   ['Career', 'receipt', 'Left of the receipt', 'Was empty.', [['proof','Four proof numbers',1],['empty','Leave empty']]],
   ['About', 'stickers', 'Sticker style', 'From your references.', [['poster','Indian poster stamps',1],['riso','Riso breakfast (blue, red, yellow, green)']]]
@@ -1758,9 +1754,9 @@ const REC = Object.fromEntries(DECIDE.map(d => [d[1], (d[4].find(o => o[2]) || d
 const PICK = {hero:'unboxed', deck:'stamps', files:'hide', arc:'off', band:'off', back:'on', dock:'on', bg:'grid', shadow:'hard', casefont:'type', unfinished:'soon', slip:'jump', receipt:'proof', stickers:'poster'};
 const DZ = Object.assign({}, REC, PICK);
 const H1 = {
-  box:['What\'s in my box?', 'Vedant Pande finds edge cases, tests flows and ships working products. Built ShareHat (100+ users), Vikram Solar CRM, HOM CLICKERX & Kohost.'],
-  unboxed:['Vedant Pande, <mark>unboxed.</mark>', 'I find the edge cases, test the flows and ship working tools. Built ShareHat (100+ users), Vikram Solar CRM, HOM CLICKERX & Kohost.'],
-  ship:['I test it, build it and <mark>ship it.</mark>', 'Vedant Pande — Product Associate & QA Tester. Shipped ShareHat, Vikram Solar CRM, HOM CLICKERX & Kohost.'],
+  box:['What\'s in my box?', 'Vedant Pande finds edge cases, tests flows and ships working products. Built ShareHat (100+ users), Vikram Solar CRM, HOM CLICKERX & Grades 6–10 Guides (NDA).'],
+  unboxed:['Vedant Pande, <mark>unboxed.</mark>', 'I find the edge cases, test the flows and ship working tools. Built ShareHat (100+ users), Vikram Solar CRM, HOM CLICKERX & Grades 6–10 Guides (NDA).'],
+  ship:['I test it, build it and <mark>ship it.</mark>', 'Vedant Pande — Product Associate & QA Tester. Shipped ShareHat, Vikram Solar CRM, HOM CLICKERX & Grades 6–10 Guides (NDA).'],
   works:['Product & QA who ships <mark>verified software.</mark>', 'Vedant Pande — Product Associate & QA Tester with 100+ real users tested and live case proofs.']
 };
 function applyDZ(){
@@ -1976,14 +1972,16 @@ const SVG = {
   receipt:`<svg viewBox="0 0 90 220"><path d="M2 0H88V210l-7 8-7-8-7 8-7-8-7 8-7-8-7 8-7-8-7 8-7-8-7 8-7-8-7 8Z" fill="#FFFEF8"/><text x="45" y="20" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" font-weight="600" fill="#222">SABZI MANDI</text>${[34,46,58,70,82,94,106].map((y,i)=>`<rect x="8" y="${y}" width="${[44,36,50,30,40,46,34][i]}" height="3" fill="#bbb"/><rect x="66" y="${y}" width="16" height="3" fill="#bbb"/>`).join('')}<rect x="8" y="122" width="74" height="1.5" fill="#999"/><text x="8" y="138" font-family="DM Mono,monospace" font-size="8" fill="#222">TOTAL</text><text x="82" y="138" text-anchor="end" font-family="DM Mono,monospace" font-size="8" fill="#222">₹ 486</text><g fill="#222">${Array.from({length:22},(_,i)=>`<rect x="${10+i*3.2}" y="152" width="${i%3?1.2:2.2}" height="30"/>`).join('')}</g></svg>`,
   crane:`<svg viewBox="0 0 200 150"><polygon points="100,92 46,22 88,104" fill="#FF8FB1"/><polygon points="100,92 46,22 74,74" fill="#F27A9E"/><polygon points="104,92 162,30 118,104" fill="#FFA9C3"/><polygon points="88,104 100,92 118,104 102,126" fill="#F27A9E"/><polygon points="88,104 34,68 92,112" fill="#FF8FB1"/><polygon points="34,68 24,82 40,74" fill="#E0638A"/><polygon points="118,104 182,72 112,114" fill="#FFA9C3"/></svg>`,
   chai:`<svg viewBox="0 0 90 100"><path d="M10 22h70l-10 70a8 8 0 0 1-8 7H28a8 8 0 0 1-8-7z" fill="#B95A2E"/><ellipse cx="45" cy="22" rx="35" ry="9" fill="#9A4521"/><ellipse cx="45" cy="23" rx="29" ry="6" fill="#C98B4E"/><path d="M18 40q27 8 54 0" stroke="#D8794A" stroke-width="3" fill="none"/><path d="M34 12q4-8 0-12M48 12q4-8 0-12" stroke="#bbb" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
-  book:`<svg viewBox="0 0 150 200"><rect x="4" y="4" width="142" height="192" rx="4" fill="#161310"/><rect x="4" y="4" width="12" height="192" fill="#2a2520"/><text x="80" y="48" text-anchor="middle" font-family="Special Elite, monospace" font-size="20" fill="#E5483C">WHO</text><text x="80" y="72" text-anchor="middle" font-family="Special Elite, monospace" font-size="20" fill="#E5483C">DUNNIT</text><circle cx="80" cy="122" r="22" fill="none" stroke="#FFD23F" stroke-width="6"/><path d="M96 138l18 18" stroke="#FFD23F" stroke-width="8" stroke-linecap="round"/><text x="80" y="184" text-anchor="middle" font-family="DM Mono, monospace" font-size="8" fill="#999">A MURDER MYSTERY</text></svg>`,
+  book:`<svg viewBox="0 0 150 200"><rect x="4" y="4" width="142" height="192" rx="4" fill="#FBF7EE" stroke="#161310" stroke-width="2"/><rect x="4" y="4" width="14" height="192" fill="#D7372B"/><rect x="18" y="4" width="3" height="192" fill="#161310"/><rect x="28" y="22" width="106" height="44" rx="2" fill="#D7372B"/><text x="81" y="51" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="900" font-size="25" letter-spacing="1" fill="#FBF7EE">POWER</text><rect x="28" y="76" width="106" height="4" fill="#161310"/><polygon points="81,96 90,114 110,114 94,126 100,144 81,133 62,144 68,126 52,114 72,114" fill="#FFD23F" stroke="#161310" stroke-width="2.5"/><text x="81" y="168" text-anchor="middle" font-family="DM Mono, monospace" font-weight="600" font-size="9" letter-spacing="1.4" fill="#161310">THE 48 LAWS</text><text x="81" y="182" text-anchor="middle" font-family="DM Mono, monospace" font-size="7.5" fill="#6F6A62">ON THE DESK</text></svg>`,
+  rubik:`<svg viewBox="0 0 120 120"><polygon points="60,10 106,34 60,58 14,34" fill="#161310" stroke="#161310" stroke-width="3" stroke-linejoin="round"/><polygon points="14,34 60,58 60,110 14,86" fill="#161310" stroke="#161310" stroke-width="3" stroke-linejoin="round"/><polygon points="106,34 60,58 60,110 106,86" fill="#161310" stroke="#161310" stroke-width="3" stroke-linejoin="round"/><g stroke="#161310" stroke-width="2"><polygon points="60,14 72,20 60,26 48,20" fill="#FFD23F"/><polygon points="45,22 57,28 45,34 33,28" fill="#FBF7EE"/><polygon points="75,22 87,28 75,34 63,28" fill="#F2542D"/><polygon points="30,30 42,36 30,42 18,36" fill="#2D5BE3"/><polygon points="60,30 72,36 60,42 48,36" fill="#FFD23F"/><polygon points="90,30 102,36 90,42 78,36" fill="#2FA866"/><polygon points="45,38 57,44 45,50 33,44" fill="#FBF7EE"/><polygon points="75,38 87,44 75,50 63,44" fill="#2D5BE3"/><polygon points="60,46 72,52 60,58 48,52" fill="#F2542D"/><polygon points="17,39 29,45 29,59 17,53" fill="#F2542D"/><polygon points="32,47 44,53 44,67 32,61" fill="#2FA866"/><polygon points="47,55 58,61 58,75 47,69" fill="#FFD23F"/><polygon points="17,56 29,62 29,76 17,70" fill="#FBF7EE"/><polygon points="32,64 44,70 44,84 32,78" fill="#F2542D"/><polygon points="47,72 58,78 58,92 47,86" fill="#2D5BE3"/><polygon points="17,73 29,79 29,93 17,87" fill="#2FA866"/><polygon points="32,81 44,87 44,101 32,95" fill="#FFD23F"/><polygon points="47,89 58,95 58,108 47,102" fill="#FBF7EE"/><polygon points="103,39 91,45 91,59 103,53" fill="#2D5BE3"/><polygon points="88,47 76,53 76,67 88,61" fill="#FBF7EE"/><polygon points="73,55 62,61 62,75 73,69" fill="#2FA866"/><polygon points="103,56 91,62 91,76 103,70" fill="#FFD23F"/><polygon points="88,64 76,70 76,84 88,78" fill="#2D5BE3"/><polygon points="73,72 62,78 62,92 73,86" fill="#F2542D"/><polygon points="103,73 91,79 91,93 103,87" fill="#F2542D"/><polygon points="88,81 76,87 76,101 88,95" fill="#2FA866"/><polygon points="73,89 62,95 62,108 73,102" fill="#FFD23F"/></g></svg>`,
   gunpla:`<svg viewBox="0 0 180 120"><rect x="2" y="2" width="176" height="116" rx="4" fill="#F4F4F2"/><rect x="2" y="2" width="176" height="26" rx="4" fill="#1D2F6F"/><text x="12" y="20" font-family="Bungee, Impact, sans-serif" font-size="13" fill="#fff">MODEL KIT</text><text x="168" y="20" text-anchor="end" font-family="DM Mono,monospace" font-size="9" fill="#FFD23F">1/144</text><path d="M70 40h40l8 22-8 34H70l-8-34z" fill="#2D5BE3"/><path d="M78 56h24l-4 10H82z" fill="#FFD23F"/><path d="M90 30v12M80 36l10-6 10 6" stroke="#D7372B" stroke-width="5" fill="none"/><rect x="78" y="82" width="24" height="6" fill="#D7372B"/><rect x="12" y="96" width="44" height="14" fill="#D7372B"/><text x="34" y="106" text-anchor="middle" font-family="DM Mono,monospace" font-size="7" fill="#fff">NO GLUE</text></svg>`
 };
 const ITEMS = [
   {k:'paper', cx:500, cy:345, w:600, r:0, z:1, flat:1, dir:0, spin:4, line:'Last bit of packing paper. Nearly there.'},
   {k:'bubble', cx:640, cy:300, w:260, r:12, z:2, flat:1, dir:1, spin:-10, line:'Bubble wrap. I popped three. Sorry.'},
   {k:'gunpla', cx:320, cy:392, w:170, r:-10, z:8, dir:-1, spin:-16, line:'A 3D-printed clicker kit. Tested for switch snap-fit.'},
-  {k:'book', cx:490, cy:330, w:118, r:14, z:9, dir:-1, spin:18, line:'A QA checklist. He tests failure states first.'},
+  {k:'book', cx:490, cy:330, w:118, r:14, z:9, dir:-1, spin:18, line:'POWER — on the desk for strategy and craft.'},
+  {k:'rubik', cx:395, cy:376, w:88, r:11, z:13, dir:-1, spin:-22, line:'A Rubik\'s Cube. Always testing patterns until every side clicks.'},
   {k:'pot', cx:300, cy:300, w:150, r:-6, z:10, dir:-1, spin:-8, line:'Careful with that prop. Next wave coming out.'},
   {k:'chai', cx:612, cy:392, w:78, r:0, z:14, dir:1, spin:12, line:'Chai, strong. This one stays nearby.'},
   {k:'stamps', cx:520, cy:410, w:210, r:-4, z:15, dir:1, spin:10, line:'Stamps from everywhere. Collected, not posted.'},
@@ -1991,12 +1989,12 @@ const ITEMS = [
   {k:'receipt', cx:705, cy:285, w:84, r:-14, z:11, dir:1, spin:24, line:'An Excel expense audit. 17 orders, 51% gross margin.'},
   {k:'ears', cx:560, cy:320, w:210, r:10, z:12, dir:1, spin:16, line:'Wired earphones. Bluetooth is a trust exercise.'}
 ];
-const ORDER = ['ears','receipt','crane','stamps','chai','pot','book','gunpla','bubble','paper'];
+const ORDER = ['ears','receipt','crane','stamps','chai','rubik','pot','book','gunpla','bubble','paper'];
 const CASES7 = [
   {k:'sharehat', n:'01', p:'ShareHat', co:'sharehat.in · 2025–26', name:'Zero-login P2P tested live', sub:'P2P text & files tested with 100+ users; 24+ real bugs caught & fixed.', num:'24+', lab:'bugs fixed', acc:'#1E8A4C', acc2:'#2FA866', href:'project.html?id=sharehat', cx:362, cy:300, r:-9, z:3, solved:1},
   {k:'solar', n:'02', p:'Vikram Solar', co:'CRM · 2025–26', name:'Internal CRM built for daily ops', sub:'30-day reminders, exact UPI QR, WhatsApp links & 50/50 loan splits.', num:'100%', lab:'recovered', acc:'#29445B', acc2:'#3D6684', href:'project.html?id=solar-cleaning-crm', cx:452, cy:368, r:3, z:5, solved:1},
   {k:'hom', n:'03', p:'HOM CLICKERX', co:'3D Ops · 2026', name:'36-link PDF & 6-sheet Excel', sub:'Costed 35 SKUs, audited 17 orders & proved 70% clicker margin.', num:'51%', lab:'margin', acc:'#E5484F', acc2:'#F7767B', href:'project.html?id=hom-clickerx', cx:568, cy:268, r:7, z:4, solved:1},
-  {k:'kohost', n:'04', p:'Kohost', co:'Event Tech · 2025', name:'One hub for college fest ops', sub:'Sponsor tracking, multi-judge scoring & live leaderboards.', num:'30+', lab:'events', acc:'#2D5BE3', acc2:'#4C82F2', href:'project.html?id=kohost', cx:668, cy:362, r:-5, z:6, solved:1}
+  {k:'nda', n:'04', p:'Grades 6–10', co:'Under NDA · 2026', name:'8 bilingual print-ready guides', sub:'Marathi illustrations, English layout & CMYK pre-press QA under NDA.', num:'8×', lab:'guides', acc:'#2D5BE3', acc2:'#4C82F2', href:'project.html?id=edu-guides-nda', cx:668, cy:362, r:-5, z:6, solved:1}
 ];
 const contents = $('#contents');
 contents.innerHTML = ITEMS.map(it => {
@@ -2128,32 +2126,35 @@ document.addEventListener('click', e => { const a = e.target.closest('a[href="#w
 if (location.hash === '#work') setTimeout(() => { const total = ub.offsetHeight - pin.clientHeight; scrollTo({top: ub.offsetTop + total * AT_WORK, behavior:'auto'}); }, 350);
 
 /* ================= main loop ================= */
-let last = performance.now();
+let last = performance.now(), svx = 0, svy = 0;
 function loop(t){
-  const dt = Math.min(.05, (t-last)/1000); last = t;
-  if (cfg.on){
-    const docked = COARSE || RM || !moved;
-    const tx = docked ? innerWidth - 80 : mx + 18, ty = docked ? innerHeight - 140 : my + 14;
-    sx += (tx - sx) * Math.min(1, dt*6); sy += (ty - sy) * Math.min(1, dt*6);
-    companion.style.transform = `translate(${sx}px, ${sy}px)`; if (!companion._placed){ companion._placed = 1; companion.style.visibility = 'visible'; }
-    comp.lookAt(mx - sx - 32, my - sy - 32);
-    const idle = (t - lastMove)/1000;
-    if (idle > 9 && comp.state !== 'sleeping') comp.state = 'sleeping';
-    if (idle > 20 && !idleFired){ idleFired = true; say(pick(IDLE)); }
-    comp.draw(dt);
-    if (bubble.classList.contains('on')){
-      if (sayAnchor && !inView(sayAnchor)){ bubble.classList.remove('on'); clearTimeout(sayTimer); }
-      const bw = bubble.offsetWidth || 200, bh = bubble.offsetHeight || 40, W = innerWidth, Hh = innerHeight, rects = contentRects(t);
-      const cl = c => [Math.max(10, Math.min(W - bw - 10, c[0])), Math.max(74, Math.min(Hh - bh - 84, c[1]))];
-      const cands = [[sx + 60, sy - bh + 8], [sx - bw - 4, sy - bh + 8], [sx + 60, sy + 64], [sx - bw - 4, sy + 64]].map(cl);
-      let bi = 0, bo = 1e12; cands.forEach((c, i) => { const o = coverArea(c[0], c[1], bw, bh, rects) + i * 60; if (o < bo){ bo = o; bi = i; } });
-      if (bubble._i != null && coverArea(cands[bubble._i][0], cands[bubble._i][1], bw, bh, rects) <= bo + bw * bh * .12) bi = bubble._i;
-      bubble.classList.toggle('hush', innerWidth >= 761 && coverFrac(cands[bi][0], cands[bi][1], bw, bh, rects) > .3);
-      bubble._i = bi; bubble.style.translate = innerWidth < 761 ? '' : `${Math.round(cands[bi][0])}px ${Math.round(cands[bi][1])}px`;
-    } else { bubble._i = null; bubble.classList.remove('hush'); }
-  }
-  icon.draw(dt);
-  if (!$('#semiPop').hidden){ if (!RM) prev.lookAt(Math.sin(t/700)*80, Math.cos(t/900)*40); prev.draw(dt); }
+  if (document.hidden){ last = t; requestAnimationFrame(loop); return; }
+  const dt = Math.min(.04, (t-last)/1000); last = t;
+  const docked = !cfg.on || COARSE || RM || !moved;
+  const tx = docked ? Math.max(16, innerWidth - 104) : Math.max(12, Math.min(innerWidth - 104, mx + 24)), ty = docked ? Math.max(96, innerHeight - 116) : Math.max(72, Math.min(innerHeight - 116, my - 36));
+  const dx = tx - sx, dy = ty - sy, dist = Math.hypot(dx, dy);
+  const activeDist = Math.max(0, dist - 10);
+  const tvx = dist > 1 ? (dx / dist) * Math.min(260, activeDist * 3.2) : 0;
+  const tvy = dist > 1 ? (dy / dist) * Math.min(260, activeDist * 3.2) : 0;
+  const ease = 1 - Math.exp(-8 * dt);
+  svx += (tvx - svx) * ease; svy += (tvy - svy) * ease;
+  sx += svx * dt; sy += svy * dt;
+  companion.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0)`; if (!companion._placed){ companion._placed = 1; companion.style.visibility = 'visible'; }
+  comp.lookAt(mx - sx - 44, my - sy - 44);
+  const idle = (t - lastMove)/1000;
+  if (idle > 9 && comp.state !== 'sleeping') comp.state = 'sleeping';
+  if (cfg.on && idle > 20 && !idleFired){ idleFired = true; say(pick(IDLE)); }
+  comp.draw(dt, svx, svy);
+  if (cfg.on && bubble.classList.contains('on')){
+    if (sayAnchor && !inView(sayAnchor)){ bubble.classList.remove('on'); clearTimeout(sayTimer); }
+    const bw = bubble.offsetWidth || 200, bh = bubble.offsetHeight || 40, W = innerWidth, Hh = innerHeight, rects = contentRects(t);
+    const cl = c => [Math.max(10, Math.min(W - bw - 10, c[0])), Math.max(74, Math.min(Hh - bh - 84, c[1]))];
+    const cands = [[sx + 78, sy - bh + 8], [sx - bw - 4, sy - bh + 8], [sx + 78, sy + 72], [sx - bw - 4, sy + 72]].map(cl);
+    let bi = 0, bo = 1e12; cands.forEach((c, i) => { const o = coverArea(c[0], c[1], bw, bh, rects) + i * 60; if (o < bo){ bo = o; bi = i; } });
+    if (bubble._i != null && coverArea(cands[bubble._i][0], cands[bubble._i][1], bw, bh, rects) <= bo + bw * bh * .12) bi = bubble._i;
+    bubble.classList.toggle('hush', innerWidth >= 761 && coverFrac(cands[bi][0], cands[bi][1], bw, bh, rects) > .3);
+    bubble._i = bi; bubble.style.translate = innerWidth < 761 ? '' : `${Math.round(cands[bi][0])}px ${Math.round(cands[bi][1])}px`;
+  } else { bubble._i = null; bubble.classList.remove('hush'); }
   boxTick(dt, t);
   requestAnimationFrame(loop);
 }
@@ -2251,7 +2252,7 @@ html.gx-open #semi, html.gx-open #semi-say{z-index:210!important}
     </div>
     <nav class="sf-col" aria-label="Work">
       <span class="sf-k">Work</span>
-      <a href="project.html?id=sharehat">ShareHat</a><a href="project.html?id=solar-cleaning-crm">Vikram Solar CRM</a><a href="project.html?id=hom-clickerx">HOM CLICKERX</a><a href="project.html?id=kohost">Kohost</a>
+      <a href="project.html?id=sharehat">ShareHat</a><a href="project.html?id=solar-cleaning-crm">Vikram Solar CRM</a><a href="project.html?id=hom-clickerx">HOM CLICKERX</a><a href="project.html?id=edu-guides-nda">Grades 6–10 Guides (NDA)</a>
     </nav>
     <nav class="sf-col" aria-label="Elsewhere">
       <span class="sf-k">Elsewhere</span>

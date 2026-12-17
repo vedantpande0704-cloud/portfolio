@@ -54,7 +54,7 @@
     sharehat: { num: "01", short: "ShareHat", acc: "#1E8A4C", theme: "theme-cowork" },
     "solar-cleaning-crm": { num: "02", short: "Solar CRM", acc: "#29445B", theme: "theme-salt" },
     "hom-clickerx": { num: "03", short: "HOM CLICKERX", acc: "#E5484F", theme: "theme-toddle" },
-    kohost: { num: "04", short: "Kohost", acc: "#2D5BE3", theme: "theme-cobalt" }
+    "edu-guides-nda": { num: "04", short: "Grades 6–10 Guides", acc: "#2D5BE3", theme: "theme-cobalt" }
   }[proj.id] || { num: "0" + (idx + 1), short: proj.title, acc: "#1E8A4C", theme: "theme-cowork" };
 
   document.documentElement.style.setProperty("--acc", META.acc);
@@ -169,7 +169,7 @@
       '  <p>Dropped subscription gates because logins break the 5-second zero-account promise — explored non-intrusive ads instead.</p></div></div>' +
       '</div><div class="w"><div class="ba-grid">' +
       '  <div class="ba-card"><div class="ba-head before"><span>Before (V1 ClipBoard)</span><span>4 clicks · fragile</span></div>' +
-      '  <div class="ba-body"><img src="images/proof/sharehat-v1.png" alt="V1 ClipBoard" /><span>3-column layout with "Coming Soon" clutter, generic "room full" errors, and dropped pairing on screen lock.</span></div></div>' +
+      '  <div class="ba-body"><img src="images/proof/sharehat-v1.webp" alt="V1 ClipBoard" /><span>3-column layout with "Coming Soon" clutter, generic "room full" errors, and dropped pairing on screen lock.</span></div></div>' +
       '  <div class="ba-card"><div class="ba-head after"><span>After (V3 sharehat.in)</span><span>1-tap resume · live</span></div>' +
       '  <div class="ba-body"><img src="images/proof/sharehat-v3-chat.png" alt="V3 sharehat.in" /><span>Connect-first flow, 1-tap "Remember this device", typo auto-fix, Hindi mode, and safe exit warning listing unsaved files.</span></div></div>' +
       "</div></div></section>" +
@@ -193,7 +193,7 @@
       nextFooter();
 
     var VERS = [
-      { img: "images/proof/sharehat-v1.png", title: "V1 · ClipBoard (Organic Validation)", desc: "Used daily for 10–15 days and picked up by an office team with zero onboarding — proving demand while exposing tab-switch disconnects." },
+      { img: "images/proof/sharehat-v1.webp", title: "V1 · ClipBoard (Organic Validation)", desc: "Used daily for 10–15 days and picked up by an office team with zero onboarding — proving demand while exposing tab-switch disconnects." },
       { img: "images/proof/sharehat-v2.png", title: "V2 · ShareHat Redesign & Chrome Side Panel", desc: "Removed Coming Soon clutter, introduced 3-card mobile view, pre-connect message queuing, and desktop drag-and-drop Side Panel." },
       { img: "images/proof/sharehat-v3-connect.png", title: "V3 · sharehat.in (100+ Real Users Tested)", desc: "Locked QR camera across countdown ticks, added 30s connection watchdog, group rooms (up to 5), Hat Squad avatars, and exit file safety." }
     ];
@@ -243,7 +243,7 @@
       '      <div class="trail-step"><b>04 · RECEIPT</b>Verify step issues numbered SC-0001+ PDF</div>' +
       '      <div class="trail-step"><b>05 · SETTLE</b>Daily balance + 50/50 partner loan split</div>' +
       "    </div>" +
-      '    <div class="trail-shot"><img src="images/proof/solar-overview.png" alt="Vikram Solar CRM overview dashboard" /></div>' +
+      '    <div class="trail-shot"><img src="images/proof/solar-overview.webp" alt="Vikram Solar CRM overview dashboard" /></div>' +
       "  </div>" +
       '  <p class="stage-cap">Actual mobile-first internal CRM dashboard running live at solar.e204.store.</p>' +
       "</div>" +
@@ -316,7 +316,7 @@
       nextFooter();
 
     var HOM_MODS = [
-      { img: "images/proof/hom-cover.png", title: "36-Link Tap-to-Order Catalog (HOMCK001–030)", desc: "Every SKU card opens WhatsApp pre-filled with 'Hi, I want to order Product Code: ...' — eliminating chat typos and wrong-color dispatches." },
+      { img: "images/proof/hom-cover.webp", title: "36-Link Tap-to-Order Catalog (HOMCK001–030)", desc: "Every SKU card opens WhatsApp pre-filled with 'Hi, I want to order Product Code: ...' — eliminating chat typos and wrong-color dispatches." },
       { img: "images/proof/hom-banner.png", title: "6-Sheet Automated Costing & Bambu Lab A1 Mini Payback", desc: "Locked grey formula cells away from blue owner inputs (Settings → ProductMaster → SalesTracker → Dashboard + ExpenseLog), catching 5 mismatch bugs." },
       { img: "images/proof/hom-quality-strip.png", title: "Pre-Dispatch Switch, Clasp & Pocket-Shake QA", desc: "Tested stem seating under rapid clicks, keyring pull tension, matte housing layer tolerance, and padded-mailer survival before packing." }
     ];
@@ -334,37 +334,37 @@
   }
 
   /* ========================================================================
-     4. KOHOST — Cobalt Blue Summary + Live Judge Scoreboard Simulator
+     4. GRADES 6–10 GUIDES (NDA) — Cobalt Blue Summary + Pre-Press QA Simulator
      ======================================================================== */
-  function renderKohost() {
+  function renderNdaGuides() {
     var checks = (proj.howBuiltAndTested && proj.howBuiltAndTested.testCases || []).map(function (tc) {
       return { code: tc.code, title: tc.area, status: tc.status, open: false, line1: tc.scenario, line2: tc.expected };
     });
 
     root.innerHTML =
-      chapBar([["c-start", "Summary"], ["c-sim", "Live score sim"], ["c-roles", "Workflows"], ["c-qa", "Verify"]]) +
+      chapBar([["c-start", "Summary"], ["c-sim", "Print QA sim"], ["c-roles", "Workflow"], ["c-qa", "Verify"]]) +
       '<section class="x-hero" id="c-start"><div class="w">' +
-      '  <p class="eb"><b>Case 04</b> · Kohost Platform · 2025 · Event Operations</p>' +
-      '  <h1 class="x-h1">One hub built to stop college fest <em>spreadsheet</em> chaos.</h1>' +
+      '  <p class="eb"><b>Case 04</b> · Education NGO · 2026 · Under NDA</p>' +
+      '  <h1 class="x-h1">8 print-ready <em>Grades 6–10</em> learning guides, delivered under NDA.</h1>' +
       ctaBar() +
       '  <dl class="tldr">' +
-      '    <div><dt>Problem</dt><dd>Managing judges, sponsors, co-hosts, and participant scores across disconnected Excel tabs delayed results during 30+ college events &amp; BIZNOVA Fest.</dd></div>' +
-      '    <div><dt>Role</dt><dd>Product Designer &amp; Event Operations Lead.</dd></div>' +
-      '    <div><dt>What shipped</dt><dd>Unified role flows at <b>kohost.lovable.app</b> with concurrent judge scoring and instant public leaderboard standings.</dd></div>' +
-      '    <div><dt>Impact</dt><dd><b>Zero manual tally collisions</b> across multi-round competitions (rooted in 150+ participant fest operations).</dd></div>' +
+      '    <div><dt>Scope</dt><dd>Designed &amp; formatted <b>8 multi-grade student guides (Grades 6–10)</b>: 3 Marathi guides with custom chapter &amp; character illustrations + 5 English guides.</dd></div>' +
+      '    <div><dt>Role</dt><dd>Freelance Visual Designer, Illustrator &amp; Print QA.</dd></div>' +
+      '    <div><dt>NDA Boundary</dt><dd>Client name, partner organizations, curriculum content, and actual book pages are strictly withheld per signed Confidentiality &amp; IP Agreement.</dd></div>' +
+      '    <div><dt>Impact</dt><dd><b>Zero formatting or pre-press errors</b> across 8 CMYK print-ready PDFs and 2–3 stakeholder feedback cycles.</dd></div>' +
       "  </dl>" +
       "</div></section>" +
 
       '<section class="sec" id="c-sim" style="border-top:0;padding-top:10px"><div class="w">' +
       '  <div class="sim-box">' +
       '    <div>' +
-      '      <p class="eb"><b>Interactive check</b> · Concurrent judge aggregation</p>' +
-      '      <h2 style="font-size:24px;margin:8px 0">Try live scoring without overwrites.</h2>' +
-      '      <p style="font-size:14.5px;color:var(--ink2);margin:0">In spreadsheets, Judge A saving often overwrote Judge B. Tap any judge action below to see atomic leaderboard sorting.</p>' +
+      '      <p class="eb"><b>Interactive check</b> · Pre-press &amp; bilingual QA</p>' +
+      '      <h2 style="font-size:24px;margin:8px 0">Inspect the print QA workflow (zero NDA content).</h2>' +
+      '      <p style="font-size:14.5px;color:var(--ink2);margin:0">Every guide went through typography, pagination, illustration consistency, and CMYK checks before handoff. Toggle a check below to preview the QA gate.</p>' +
       '      <div class="sim-btns">' +
-      '        <button type="button" class="btn sm" id="jA">+5 pts · Judge A → Team Alpha</button>' +
-      '        <button type="button" class="btn sm" id="jB">+6 pts · Judge B → Team Nova</button>' +
-      '        <button type="button" class="btn sm" id="jReset">Reset demo</button>' +
+      '        <button type="button" class="btn sm" id="qLang">Run Marathi &amp; English Glyph QA</button>' +
+      '        <button type="button" class="btn sm" id="qCmyk">Verify CMYK + TOC Sync</button>' +
+      '        <button type="button" class="btn sm" id="qReset">Reset</button>' +
       "      </div>" +
       "    </div>" +
       '    <div class="sim-board" id="simBoard"></div>' +
@@ -372,38 +372,51 @@
       "</div></section>" +
 
       '<section class="sec" id="c-roles"><div class="w">' +
-      '  <p class="eb"><b>Multi-role workflows</b></p><h2>Built around 5 fest responsibilities.</h2>' +
+      '  <p class="eb"><b>Production workflow</b></p><h2>From approved template to print-ready CMYK.</h2>' +
       '  <ol class="steps">' +
-      '    <li><b>01 · ORGANIZER</b>Creates events, rounds, and permission rules without sharing master spreadsheets.</li>' +
-      '    <li><b>02 · CO-HOSTS</b>Updates logistics and team check-ins live on mobile.</li>' +
-      '    <li><b>03 · SPONSORS</b>Tracks deliverables and visibility placements cleanly.</li>' +
-      '    <li><b>04 · JUDGES</b>Scores criteria independently without seeing or overwriting peers.</li>' +
+      '    <li><b>01 · ILLUSTRATION SYSTEM</b>Created chapter-opening, transition, and supporting illustrations matched to the approved palette &amp; style across 3 Marathi guides.</li>' +
+      '    <li><b>02 · BILINGUAL FORMATTING</b>Integrated Marathi and English content cleanly with balanced grids, headings, and zero clipped text.</li>' +
+      '    <li><b>03 · ITERATIVE QA ROUNDS</b>Incorporated 2–3 structured feedback rounds from the editorial and design leads on schedule.</li>' +
+      '    <li><b>04 · CLEAN NDA HANDOFF</b>Delivered print-ready CMYK PDFs, editable templates, and PNG illustration exports—while respecting full IP &amp; NDA terms.</li>' +
       "  </ol>" +
       "</div></section>" +
 
-      '<section class="sec" id="c-qa"><div class="w">' + qaAccordion(checks, "Concurrency &amp; ranking integrity check.", "<b>Verification</b> · Competition QA") + "</div></section>" +
+      '<section class="sec" id="c-qa"><div class="w">' + qaAccordion(checks, "Pre-press &amp; NDA delivery verification.", "<b>Verification</b> · Production QA") + "</div></section>" +
       nextFooter();
 
-    var teams = [{ name: "Team Nova", base: 42 }, { name: "Team Alpha", base: 44 }, { name: "Team Spark", base: 39 }];
+    var gates = [
+      { label: "Grades 6–10 TOC & Page Numbers", state: "READY" },
+      { label: "Marathi & English Typography", state: "READY" },
+      { label: "CMYK Print PDF + PNG Assets", state: "READY" }
+    ];
     function renderSim() {
-      var sorted = teams.slice().sort(function (a, b) { return b.base - a.base; });
       document.getElementById("simBoard").innerHTML =
-        '<div class="sim-row hdr"><span>#</span><span>Finalist Team</span><span style="text-align:right">Total</span></div>' +
-        sorted.map(function (t, i) {
-          return '<div class="sim-row"><span>0' + (i + 1) + "</span><strong>" + t.name + "</strong><b>" + t.base + " pts</b></div>";
+        '<div class="sim-row hdr"><span>#</span><span>QA Gate</span><span style="text-align:right">Status</span></div>' +
+        gates.map(function (g, i) {
+          return '<div class="sim-row"><span>0' + (i + 1) + "</span><strong>" + g.label + "</strong><b>" + g.state + "</b></div>";
         }).join("");
     }
     renderSim();
-    document.getElementById("jA").addEventListener("click", function () { teams[1].base += 5; renderSim(); });
-    document.getElementById("jB").addEventListener("click", function () { teams[0].base += 6; renderSim(); });
-    document.getElementById("jReset").addEventListener("click", function () { teams[0].base = 42; teams[1].base = 44; renderSim(); });
+    document.getElementById("qLang").addEventListener("click", function () {
+      gates[0].state = "PASS";
+      gates[1].state = "PASS";
+      renderSim();
+    });
+    document.getElementById("qCmyk").addEventListener("click", function () {
+      gates[2].state = "PASS";
+      renderSim();
+    });
+    document.getElementById("qReset").addEventListener("click", function () {
+      gates.forEach(function (g) { g.state = "READY"; });
+      renderSim();
+    });
   }
 
   /* Dispatch per project */
   if (proj.id === "sharehat") renderShareHat();
   else if (proj.id === "solar-cleaning-crm") renderSolarCrm();
   else if (proj.id === "hom-clickerx") renderHomClickerx();
-  else renderKohost();
+  else renderNdaGuides();
 
   /* Wire common interactive controls (Video, QA accordions, Exhibits Lightbox, Harpreet Chapter Progress) */
   var videoEl = document.getElementById("caseHeroVideo");
@@ -433,7 +446,7 @@
 
   root.querySelectorAll("img[data-proof-img]").forEach(function (img) {
     img.addEventListener("error", function () {
-      img.src = proj.character || "assets/characters/char-showing.png";
+      img.src = proj.character || "assets/characters/char-showing.webp";
       img.style.objectFit = "contain";
     });
   });

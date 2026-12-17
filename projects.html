@@ -56,6 +56,7 @@
 </main>
 
 <script src="portfolio-data.js"></script>
+<script src="zyro-avatar.js"></script>
 <script src="unboxed-zyro.js"></script>
 <script>
 (function () {
@@ -69,7 +70,7 @@
     });
   }
 
-  var ACCENTS = { sharehat: "#1E8A4C", "solar-cleaning-crm": "#29445B", "hom-clickerx": "#E5484F", kohost: "#2D5BE3" };
+  var ACCENTS = { sharehat: "#1E8A4C", "solar-cleaning-crm": "#29445B", "hom-clickerx": "#E5484F", "edu-guides-nda": "#2D5BE3" };
   var projects = (window.PORTFOLIO_DATA && window.PORTFOLIO_DATA.projects) || [];
   var grid = document.getElementById("projectsGrid");
   var current = "all";
@@ -84,7 +85,7 @@
     grid.innerHTML = list.map(function (p) {
       var thumb = p.previewImage
         ? '<img src="' + esc(p.previewImage) + '" alt="' + esc(p.title) + '" />'
-        : '<img src="' + esc(p.character || "assets/characters/char-walking.png") + '" alt="' + esc(p.title) + '" />';
+        : '<img src="' + esc(p.character || "assets/characters/char-walking.webp") + '" alt="' + esc(p.title) + '" />';
       var col = ACCENTS[p.id] || "#1E8A4C";
       return (
         '<a class="uc-card-link" href="project.html?id=' + encodeURIComponent(p.id) + '">' +
